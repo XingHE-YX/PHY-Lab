@@ -13,10 +13,7 @@
     "en": "Follow a Carnot cycle with a piston and a pressure–volume diagram to measure heat, work, and efficiency."
   },
   "author": [{ "name": "XingHE-YX" }],
-  "thumbnail": {
-    "light": "assets/thumbnail-light.svg",
-    "dark": "assets/thumbnail-dark.svg"
-  },
+  "thumbnail": "assets/thumbnail.svg",
   "catagory": {
     "id": "thermodynamics",
     "title": { "zh-CN": "热学", "en": "Thermodynamics" }
