@@ -3,8 +3,10 @@ import {
   currentAt,
   currentLimit,
   defaults,
+  fitSlope,
   limits,
   maxEnergy,
+  metals,
   normalizeSnapshot,
   observe,
   planck,
@@ -39,6 +41,31 @@ test("irradiance scales current and frequency sets the stopping voltage", () => 
   expect(higherFrequency.energy! - high.energy!).toBeCloseTo(planck * 200, 13);
   expect(higherFrequency.zeroBias / high.zeroBias).toBeCloseTo(800 / 1000, 13);
   expect(observe({ ...defaults, intensity: 0 }).current).toBe(0);
+});
+
+test("different cathode metals shift cutoff while preserving universal Planck slope h", () => {
+  const zincBelow = observe(
+    { frequency: 800, intensity: 100, reverse: 0 },
+    "zinc",
+  );
+  expect(zincBelow.status).toBe("below");
+  expect(zincBelow.current).toBe(0);
+
+  const zincAbove = observe(
+    { frequency: 1000, intensity: 100, reverse: 0 },
+    "zinc",
+  );
+  expect(zincAbove.energy).toBeCloseTo(
+    planck * (1000 - metals.zinc.cutoff),
+    12,
+  );
+
+  const fitted = fitSlope([
+    { frequency: 700, energy: maxEnergy(700, metals.sodium.cutoff)! },
+    { frequency: 900, energy: maxEnergy(900, metals.sodium.cutoff)! },
+    { frequency: 1050, energy: maxEnergy(1050, metals.sodium.cutoff)! },
+  ]);
+  expect(fitted).toBeCloseTo(planck, 12);
 });
 
 test("the current vanishes at the stopping point while electrons still leave the cathode", () => {
@@ -88,14 +115,24 @@ test("saved inputs are normalized independently of the observation mode and refe
   expect(normalizeSnapshot(null).settings).toEqual(defaults);
   expect(
     normalizeSnapshot({
+      metal: "zinc",
       settings: { frequency: Infinity, reverse: 1.2366, intensity: -5 },
       reference: { intensity: 105 },
       view: "energy",
+      support: "explore",
+      showParticles: false,
+      showTracks: false,
+      samples: [700, 900, 900, "bad"],
     }),
   ).toEqual({
+    metal: "zinc",
     settings: { frequency: 800, intensity: 0, reverse: 1.237 },
     reference: { frequency: 800, intensity: 100 },
     view: "energy",
+    support: "explore",
+    showParticles: false,
+    showTracks: false,
+    samples: [700, 900],
   });
   expect(normalizeSnapshot({ view: "invalid" }).view).toBe("current");
 });

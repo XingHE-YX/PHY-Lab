@@ -4,6 +4,51 @@ export const workFunction = planck * threshold;
 const calibrationFrequency = 800;
 const calibrationCurrent = 12; // μA at 100% irradiance and 800 THz
 
+export type MetalId = "cesium" | "sodium" | "calcium" | "zinc";
+
+export interface MetalSpec {
+  id: MetalId;
+  symbol: string;
+  cutoff: number; // THz
+  workFunction: number; // eV
+}
+
+export const metals: Record<MetalId, MetalSpec> = {
+  cesium: {
+    id: "cesium",
+    symbol: "Cs",
+    cutoff: 520,
+    workFunction: planck * 520,
+  },
+  sodium: {
+    id: "sodium",
+    symbol: "Na",
+    cutoff: threshold,
+    workFunction,
+  },
+  calcium: {
+    id: "calcium",
+    symbol: "Ca",
+    cutoff: 694,
+    workFunction: planck * 694,
+  },
+  zinc: {
+    id: "zinc",
+    symbol: "Zn",
+    cutoff: 880,
+    workFunction: planck * 880,
+  },
+};
+
+export const metalList: readonly MetalSpec[] = [
+  metals.cesium,
+  metals.sodium,
+  metals.calcium,
+  metals.zinc,
+];
+
+export const defaultMetal: MetalId = "sodium";
+
 export const limits = {
   frequency: { min: 420, max: 1100, step: 1, digits: 0, unit: "THz" },
   intensity: { min: 0, max: 100, step: 1, digits: 0, unit: "%" },
@@ -20,6 +65,53 @@ export const defaults: Settings = {
 };
 const defaultReference: Light = { frequency: 800, intensity: 25 };
 export const currentLimit = 18;
+export const maxSamples = 10;
+
+export type View = "current" | "energy" | "well";
+export type SupportTab = "formula" | "explore";
+
+export interface ExplorePreset {
+  id: "belowCutoff" | "doubleIntensity" | "compareZinc" | "stoppingWell";
+  metal: MetalId;
+  settings: Settings;
+  reference: Light;
+  view: View;
+}
+
+export const explorePresets: readonly ExplorePreset[] = [
+  {
+    id: "belowCutoff",
+    metal: "sodium",
+    settings: { frequency: 500, intensity: 100, reverse: 0 },
+    reference: { frequency: 800, intensity: 50 },
+    view: "energy",
+  },
+  {
+    id: "doubleIntensity",
+    metal: "sodium",
+    settings: { frequency: 800, intensity: 100, reverse: 0.4 },
+    reference: { frequency: 800, intensity: 50 },
+    view: "current",
+  },
+  {
+    id: "compareZinc",
+    metal: "zinc",
+    settings: { frequency: 1000, intensity: 80, reverse: 0.2 },
+    reference: { frequency: 800, intensity: 50 },
+    view: "energy",
+  },
+  {
+    id: "stoppingWell",
+    metal: "sodium",
+    settings: {
+      frequency: 800,
+      intensity: 60,
+      reverse: Number((Math.ceil((planck * 250) / 0.001) * 0.001).toFixed(3)),
+    },
+    reference: defaultReference,
+    view: "well",
+  },
+];
 
 export const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value));
@@ -38,14 +130,14 @@ export function parameterValue(
   );
 }
 
-export function maxEnergy(frequency: number) {
-  return frequency < threshold ? null : planck * (frequency - threshold);
+export function maxEnergy(frequency: number, cutoff = threshold) {
+  return frequency < cutoff ? null : planck * (frequency - cutoff);
 }
 
-export function response({ frequency, intensity }: Light) {
-  const energy = maxEnergy(frequency);
+export function response({ frequency, intensity }: Light, cutoff = threshold) {
+  const energy = maxEnergy(frequency, cutoff);
   const zeroBias =
-    frequency > threshold
+    frequency > cutoff
       ? calibrationCurrent *
         (intensity / 100) *
         (calibrationFrequency / frequency)
@@ -70,8 +162,9 @@ export function retardingSetting(stop: number) {
   );
 }
 
-export function observe(settings: Settings) {
-  const light = response(settings);
+export function observe(settings: Settings, metalId: MetalId = defaultMetal) {
+  const metal = metals[metalId];
+  const light = response(settings, metal.cutoff);
   const current = currentAt(light, settings.reverse);
   const status =
     settings.intensity === 0
@@ -85,6 +178,7 @@ export function observe(settings: Settings) {
             : "collected";
   return {
     ...light,
+    metal,
     status,
     current,
     photon: planck * settings.frequency,
@@ -122,11 +216,32 @@ export function tracks(light: Response, reverse: number): Track[] {
   ];
 }
 
-export type View = "current" | "energy";
+export function fitSlope(
+  samples: readonly { frequency: number; energy: number }[],
+) {
+  if (samples.length < 2) return null;
+  const n = samples.length;
+  const meanX = samples.reduce((s, p) => s + p.frequency, 0) / n;
+  const meanY = samples.reduce((s, p) => s + p.energy, 0) / n;
+  let num = 0;
+  let den = 0;
+  for (const p of samples) {
+    const dx = p.frequency - meanX;
+    num += dx * (p.energy - meanY);
+    den += dx * dx;
+  }
+  return den > 1e-9 ? num / den : null;
+}
+
 export interface Snapshot {
+  metal: MetalId;
   settings: Settings;
   reference: Light;
   view: View;
+  support: SupportTab;
+  showParticles: boolean;
+  showTracks: boolean;
+  samples: number[];
 }
 
 function record(raw: unknown): Record<string, unknown> {
@@ -139,7 +254,25 @@ export function normalizeSnapshot(raw: unknown): Snapshot {
   const saved = record(raw);
   const settings = record(saved.settings);
   const reference = record(saved.reference);
+  const metal: MetalId =
+    saved.metal === "cesium" ||
+    saved.metal === "calcium" ||
+    saved.metal === "zinc"
+      ? saved.metal
+      : defaultMetal;
+  const view: View =
+    saved.view === "energy" || saved.view === "well" ? saved.view : "current";
+  const rawSamples = Array.isArray(saved.samples) ? saved.samples : [];
+  const samples: number[] = [];
+  for (const item of rawSamples) {
+    if (typeof item === "number" && Number.isFinite(item)) {
+      const f = parameterValue("frequency", item);
+      if (!samples.includes(f)) samples.push(f);
+      if (samples.length >= maxSamples) break;
+    }
+  }
   return {
+    metal,
     settings: {
       frequency: parameterValue("frequency", settings.frequency),
       intensity: parameterValue("intensity", settings.intensity),
@@ -157,6 +290,10 @@ export function normalizeSnapshot(raw: unknown): Snapshot {
         defaultReference.intensity,
       ),
     },
-    view: saved.view === "energy" ? "energy" : "current",
+    view,
+    support: saved.support === "explore" ? "explore" : "formula",
+    showParticles: saved.showParticles !== false,
+    showTracks: saved.showTracks !== false,
+    samples,
   };
 }

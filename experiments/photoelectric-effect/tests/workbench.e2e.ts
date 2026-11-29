@@ -73,6 +73,34 @@ test("below and at cutoff, bright light gives zero collected current", async ({
   await expect(page.locator(".arrival").first()).toBeVisible();
 });
 
+test("metal switching, Millikan logging, energy well and explore scenarios work together", async ({
+  page,
+}) => {
+  await open(page);
+  // Switch to Zinc: 800 THz is below Zinc's 880 THz cutoff
+  await page.locator('[data-metal="zinc"]').click();
+  await expect(read(page, "cutoff")).toHaveText("880 THz");
+  await expect(read(page, "current")).toHaveText("0.000 μA");
+
+  // Switch to Energy well tab and swap back to Sodium via metal table
+  await tab(page, "能级跃迁").click();
+  await expect(page.locator(".well-diagram")).toBeVisible();
+  await page.locator('[data-metal-row="sodium"]').click();
+  await expect(read(page, "cutoff")).toHaveText("550 THz");
+
+  // Log a point on Energy vs frequency plot
+  await tab(page, "初动能与频率").click();
+  await page.locator('[data-action="log-sample"]').click();
+  await expect(page.locator('[data-sample="800"]')).toHaveCount(1);
+
+  // Load Explore scenario
+  await tab(page, "探索").click();
+  await page.locator('[data-explore="doubleIntensity"]').click();
+  await expect(intensity(page)).toHaveValue("100");
+  await expect(read(page, "stopping")).toHaveText("1.034 V");
+  await expect(page.locator(".formula .katex")).toBeVisible();
+});
+
 test("pinning a reference separates the effects of irradiance and frequency", async ({
   page,
 }) => {
@@ -145,7 +173,7 @@ for (const viewport of [
   { width: 1440, height: 900 },
 ]) {
   test(
-    "both plots fit " +
+    "all views fit " +
       viewport.width +
       "×" +
       viewport.height +
@@ -171,12 +199,12 @@ for (const viewport of [
             theme,
           );
           for (const view of english
-            ? ["Current vs voltage", "Energy vs frequency"]
-            : ["光电流与电压", "初动能与频率"]) {
+            ? ["I–U curve", "Kₘₐₓ–f curve", "Energy well"]
+            : ["光电流与电压", "初动能与频率", "能级跃迁"]) {
             await tab(page, view).click();
             await expect(page.locator(".formula .katex")).toBeVisible();
             const nodes = page.locator(
-              ".workbench, .workbench .panel, .parameters, .tools, .presets, .scene, .readouts, .plot, .comparison, .formula, phy-math [part='formula']",
+              ".heading, .panel-heading, .workbench, .workbench .panel, .metal-bar, .parameters, .tools, .presets, .scene, .layer-controls, .meter, .readouts, .plot, .comparison, .well-panel, .formula, phy-math [part='formula']",
             );
             const overflow = await nodes.evaluateAll((nodes) =>
               nodes
@@ -221,6 +249,7 @@ test("first visit works offline and a stopped current survives offline reload", 
   await context.setOffline(true);
   await open(page);
   await button(page, "到遏止电压").click();
+  await expect(read(page, "current")).toHaveText("0.000 μA");
   await page.reload();
   await expect(read(page, "current")).toHaveText("0.000 μA");
   await expect(page.locator(".tube-scene")).toHaveAttribute(
