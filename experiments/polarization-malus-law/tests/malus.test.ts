@@ -2,6 +2,8 @@ import { expect, test } from "bun:test";
 import {
   angleValue,
   defaultAngle,
+  defaultMiddleAngle,
+  evaluateSystem,
   normalizeSnapshot,
   rotationDelta,
   transmission,
@@ -30,7 +32,34 @@ test("the intensity is bounded and symmetric about extinction across the full sw
   }
 });
 
+test("three-polarizer paradox restores 25% transmission when a 45° middle polarizer sits between crossed filters", () => {
+  const crossed = evaluateSystem(90, "polarized", false, 45);
+  expect(crossed.totalIntensity).toBe(0);
+
+  const paradox = evaluateSystem(90, "polarized", true, 45);
+  expect(paradox.afterP2Intensity).toBeCloseTo(0.5, 14);
+  expect(paradox.amplitude).toBeCloseTo(0.5, 14);
+  expect(paradox.intensity).toBeCloseTo(0.25, 14);
+  expect(paradox.totalIntensity).toBeCloseTo(0.25, 14);
+
+  const naturalHalf = evaluateSystem(45, "unpolarized", false, 45);
+  expect(naturalHalf.afterP1Intensity).toBe(0.5);
+  expect(naturalHalf.totalIntensity).toBeCloseTo(0.25, 14);
+  expect(naturalHalf.absorbed).toBeCloseTo(0.75, 14);
+});
+
 test("empty and invalid saves restore the default, and finite saves are rounded and clamped", () => {
+  const initial = {
+    angle: defaultAngle,
+    source: "polarized" as const,
+    middleEnabled: false,
+    middleAngle: defaultMiddleAngle,
+    showWave: true,
+    showGuides: true,
+    observation: "curve" as const,
+    support: "formula" as const,
+    samples: [],
+  };
   for (const raw of [
     null,
     [],
@@ -39,11 +68,34 @@ test("empty and invalid saves restore the default, and finite saves are rounded 
     { angle: NaN },
     { angle: Infinity },
   ]) {
-    expect(normalizeSnapshot(raw)).toEqual({ angle: defaultAngle });
+    expect(normalizeSnapshot(raw)).toEqual(initial);
   }
-  expect(normalizeSnapshot({ angle: -3 })).toEqual({ angle: 0 });
-  expect(normalizeSnapshot({ angle: 200 })).toEqual({ angle: 180 });
-  expect(normalizeSnapshot({ angle: 67.6 })).toEqual({ angle: 68 });
+  expect(normalizeSnapshot({ angle: -3 }).angle).toBe(0);
+  expect(normalizeSnapshot({ angle: 200 }).angle).toBe(180);
+  expect(normalizeSnapshot({ angle: 67.6 }).angle).toBe(68);
+  expect(
+    normalizeSnapshot({
+      angle: 90,
+      source: "unpolarized",
+      middleEnabled: true,
+      middleAngle: 44.6,
+      showWave: false,
+      showGuides: false,
+      observation: "vector",
+      support: "explore",
+      samples: [0, 45, 45, 90, 210, "bad"],
+    }),
+  ).toEqual({
+    angle: 90,
+    source: "unpolarized",
+    middleEnabled: true,
+    middleAngle: 45,
+    showWave: false,
+    showGuides: false,
+    observation: "vector",
+    support: "explore",
+    samples: [0, 45, 90, 180],
+  });
   expect(angleValue(0)).toBe(0);
   expect(angleValue(180)).toBe(180);
 });

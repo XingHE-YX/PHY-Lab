@@ -90,6 +90,38 @@ test("dragging the analyzer rotates from its existing angle and saves the result
   await expect(readout(page, "angle")).toHaveText("135°");
 });
 
+test("three-polarizer paradox, curve logging, vector projection and explore scenarios work together", async ({
+  page,
+}) => {
+  await open(page);
+
+  // Record a sample point on the Malus curve
+  await page.locator('[data-action="record-sample"]').click();
+  await expect(page.locator('[data-sample="45"]')).toHaveCount(1);
+
+  // Enable middle polarizer P2 and verify 0° -> 45° -> 90° restores 25%
+  await page.getByRole("button", { name: /两轴垂直/ }).click();
+  await expect(readout(page, "intensity")).toHaveText("0.00%");
+  await page
+    .getByRole("checkbox", { name: "插入中间偏振片 P₂", exact: true })
+    .check();
+  await expect(readout(page, "intensity")).toHaveText("25.00%");
+  await expect(readout(page, "amplitude")).toHaveText("0.500");
+  await expect(page.locator("[data-middle-axis='45']")).toHaveCount(1);
+
+  // Switch to electric-field vector projection tab
+  await page.getByRole("tab", { name: "电场矢量分解", exact: true }).click();
+  await expect(page.locator(".vector-diagram")).toBeVisible();
+  await expect(page.locator(".stage-table tbody tr")).toHaveCount(3);
+
+  // Load curated scenario from Explore tab
+  await page.getByRole("tab", { name: "探索", exact: true }).click();
+  await page.locator('[data-explore="unpolarizedCascade"]').click();
+  await expect(readout(page, "angle")).toHaveText("45°");
+  await expect(readout(page, "intensity")).toHaveText("25.00%");
+  await expect(page.locator(".formula .katex")).toBeVisible();
+});
+
 test("keyboard reaches both range limits and reset restores the initial comparison", async ({
   page,
 }) => {
@@ -127,7 +159,7 @@ for (const viewport of [
       });
       await open(page);
       const areas = page.locator(
-        ".workbench, .workbench .panel, .controls, .comparisons, .tools, .stage, .readouts, .chart-wrap, .formula, phy-math [part='formula']",
+        ".heading, .workbench, .workbench .panel, .source-bar, .controls, .comparisons, .tools, .stage, .layer-controls, .readouts, .angle-shortcuts, .chart-wrap, .vector-panel, .formula, phy-math [part='formula']",
       );
       for (const english of [false, true]) {
         if (english)
