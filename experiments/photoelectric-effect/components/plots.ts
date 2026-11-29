@@ -144,7 +144,7 @@ export function currentChart(
         ? svg``
         : svg`
       <line class="limit-line" x1=${stop} x2=${stop} y1=${chart.top} y2=${chart.bottom} />
-      <text class="chart-label limit-label" x=${stop} y="15" text-anchor="middle">Uₛ</text>
+      <text class="chart-label limit-label" x=${stop + 6} y=${chart.top + 15}>Uₛ</text>
     `
     }
     <polyline class="trace reference" points=${trace(chart, reference)} />
@@ -168,7 +168,7 @@ export function energyChart(
     <rect class="below-cutoff" x=${chart.left} y=${chart.top} width=${cutoff - chart.left} height=${chart.bottom - chart.top} />
     ${grid(chart, [420, threshold, 700, 900, 1100], [0, 0.6, 1.2, 1.8, 2.4], "f (THz)", "Kₘₐₓ (eV)")}
     <line class="limit-line" x1=${cutoff} x2=${cutoff} y1=${chart.top} y2=${chart.bottom} />
-    <text class="chart-label limit-label" x=${cutoff} y="15" text-anchor="middle">f₀</text>
+    <text class="chart-label limit-label" x=${cutoff + 6} y=${chart.top + 15}>f₀</text>
     <path class="trace live" d=${`M ${cutoff} ${chart.bottom} L ${chart.right} ${chart.y(maxEnergy(limits.frequency.max)!)}`} />
     <circle class="threshold-marker" cx=${cutoff} cy=${chart.bottom} r="3" />
     ${cursor(chart, settings.frequency, observation.energy)}

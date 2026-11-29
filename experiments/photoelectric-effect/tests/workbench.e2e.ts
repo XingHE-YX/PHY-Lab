@@ -53,7 +53,7 @@ test("below and at cutoff, bright light gives zero collected current", async ({
   await reverse(page).press("Home");
   await tab(page, "初动能与频率").click();
   const chart = page.locator('[data-chart="energy"]');
-  await button(page, "低于截止频率").click();
+  await button(page, "截止以下").click();
   await expect(read(page, "cutoff")).toHaveText("550 THz");
   await expect(read(page, "current")).toHaveText("0.000 μA");
   await expect(read(page, "kinetic")).toHaveText("—");
