@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
+  <rect width="600" height="320" fill="#1c1f26"/>
+  <!-- Left: minimalist wireframe photoelectric tube -->
+  <rect x="64" y="108" width="222" height="106" rx="28" fill="none" stroke="#d6dbe5" stroke-width="2.1"/>
+  <!-- Cathode & Collector plates -->
+  <line x1="104" y1="132" x2="104" y2="190" stroke="#d6dbe5" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="246" y1="132" x2="246" y2="190" stroke="#d6dbe5" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Incident accent photon rays -->
+  <path d="M174 68l-62 56m9-13-9 13 14-3" fill="none" stroke="#5b8ef4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 78l-84 72m9-13-9 13 14-3" fill="none" stroke="#5b8ef4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Emitted electron tracks: arrival + returned -->
+  <path d="M114 148h122m-7-4.5 7 4.5-7 4.5" fill="none" stroke="#5b8ef4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 169h78c10 0 10 10 0 10h-78" fill="none" stroke="#4e5563" stroke-width="1.7" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <!-- Center vertical dashed divider -->
+  <line x1="322" y1="62" x2="322" y2="258" stroke="#4e5563" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <!-- Right: minimalist K_max vs f threshold plot -->
+  <path d="M362 90v140h174" fill="none" stroke="#4e5563" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="414" y1="96" x2="414" y2="230" stroke="#4e5563" stroke-width="1.3" stroke-dasharray="3 4"/>
+  <line x1="414" y1="230" x2="528" y2="104" stroke="#5b8ef4" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="471" y1="167" x2="471" y2="230" stroke="#4e5563" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <circle cx="414" cy="230" r="3.6" fill="#1c1f26" stroke="#d6dbe5" stroke-width="1.8"/>
+  <circle cx="471" cy="167" r="4.8" fill="#5b8ef4"/>
+</svg>
