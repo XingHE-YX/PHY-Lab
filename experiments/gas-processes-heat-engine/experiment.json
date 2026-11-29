@@ -9,11 +9,14 @@
     "en": "Gas processes and heat engines"
   },
   "description": {
-    "zh-CN": "用活塞和 P–V 图观察卡诺循环中的吸放热与做功，测量净功和热效率。",
-    "en": "Follow a Carnot cycle with a piston and a pressure–volume diagram to measure heat, work, and efficiency."
+    "zh-CN": "用活塞和 P–V、T–S 图观察卡诺、奥托与斯特林循环中的吸放热、做功与热效率。",
+    "en": "Explore Carnot, Otto, and Stirling cycles with a live piston, P–V and T–S diagrams, and energy flow."
   },
   "author": [{ "name": "XingHE-YX" }],
-  "thumbnail": "assets/thumbnail.svg",
+  "thumbnail": {
+    "light": "assets/thumbnail-light.svg",
+    "dark": "assets/thumbnail-dark.svg"
+  },
   "catagory": {
     "id": "thermodynamics",
     "title": { "zh-CN": "热学", "en": "Thermodynamics" }
