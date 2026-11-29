@@ -8,6 +8,9 @@ test("empty or incompatible storage restores defaults", () => {
     reference: defaultReference,
     probe: 0,
     guides: true,
+    opticsDiagram: true,
+    observation: "intensity" as const,
+    support: "formula" as const,
   };
   expect(normalizeSnapshot(null)).toEqual(initial);
   expect(normalizeSnapshot("invalid")).toEqual(initial);
@@ -17,6 +20,9 @@ test("empty or incompatible storage restores defaults", () => {
       reference: false,
       probe: -Infinity,
       guides: null,
+      opticsDiagram: null,
+      observation: "unknown",
+      support: 123,
     }),
   ).toEqual(initial);
 });
@@ -27,12 +33,18 @@ test("stored controls are clamped and rounded while preserving preferences", () 
     reference: 102,
     probe: -85,
     guides: false,
+    opticsDiagram: false,
+    observation: "orders",
+    support: "explore",
   });
   expect(restored).toEqual({
     parameters: { slit: 40, wavelength: 700, distance: 1.7 },
     reference: 100,
     probe: -40,
     guides: false,
+    opticsDiagram: false,
+    observation: "orders",
+    support: "explore",
   });
   expect(normalizeSnapshot(JSON.parse(JSON.stringify(restored)))).toEqual(
     restored,

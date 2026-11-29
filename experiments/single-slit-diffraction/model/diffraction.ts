@@ -13,6 +13,47 @@ export const defaults: Parameters = {
 export const screenExtent = 40;
 export const defaultReference = 160;
 
+const secondaryRoots = [1.430296653, 2.459024014, 3.470889855] as const;
+
+export interface ExplorePreset {
+  id: "narrowVsWide" | "redLight" | "farScreen" | "firstSideLobe";
+  parameters: Parameters;
+  reference: number;
+  probeMode: "axis" | "sideLobe1";
+  observation: "intensity" | "orders";
+}
+
+export const explorePresets: readonly ExplorePreset[] = [
+  {
+    id: "narrowVsWide",
+    parameters: { slit: 40, wavelength: 550, distance: 1.2 },
+    reference: 160,
+    probeMode: "axis",
+    observation: "intensity",
+  },
+  {
+    id: "redLight",
+    parameters: { slit: 80, wavelength: 680, distance: 1.2 },
+    reference: 160,
+    probeMode: "axis",
+    observation: "intensity",
+  },
+  {
+    id: "farScreen",
+    parameters: { slit: 80, wavelength: 550, distance: 2.0 },
+    reference: 160,
+    probeMode: "axis",
+    observation: "intensity",
+  },
+  {
+    id: "firstSideLobe",
+    parameters: { slit: 80, wavelength: 550, distance: 1.2 },
+    reference: 160,
+    probeMode: "sideLobe1",
+    observation: "orders",
+  },
+];
+
 export const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
@@ -39,10 +80,14 @@ export function parameterValue(
 const wavelengthToSlit = (parameters: Parameters) =>
   parameters.wavelength / (1000 * parameters.slit);
 
-export function intensityAt(position: number, parameters: Parameters) {
+export function betaOverPi(position: number, parameters: Parameters) {
   const positionMeters = position / 1000;
   const sine = positionMeters / Math.hypot(parameters.distance, positionMeters);
-  const beta = (Math.PI * sine) / wavelengthToSlit(parameters);
+  return sine / wavelengthToSlit(parameters);
+}
+
+export function intensityAt(position: number, parameters: Parameters) {
+  const beta = Math.PI * betaOverPi(position, parameters);
   return beta === 0 ? 1 : (Math.sin(beta) / beta) ** 2;
 }
 
@@ -52,6 +97,24 @@ export function minimum(parameters: Parameters, order: number) {
   return sine >= 1
     ? null
     : (1000 * parameters.distance * sine) / Math.sqrt(1 - sine ** 2);
+}
+
+export function secondaryMaximum(parameters: Parameters, order: 1 | 2 | 3) {
+  const root = secondaryRoots[order - 1];
+  const sine = root * wavelengthToSlit(parameters);
+  if (sine >= 1) return null;
+  const position =
+    (1000 * parameters.distance * sine) / Math.sqrt(1 - sine ** 2);
+  return {
+    position,
+    betaPi: root,
+    intensity: intensityAt(position, parameters),
+  };
+}
+
+export function firstHalfAngleDeg(parameters: Parameters) {
+  const sine = wavelengthToSlit(parameters);
+  return (Math.asin(clamp(sine, 0, 1)) * 180) / Math.PI;
 }
 
 export function width(parameters: Parameters) {

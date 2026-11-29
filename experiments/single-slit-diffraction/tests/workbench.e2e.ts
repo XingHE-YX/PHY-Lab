@@ -63,7 +63,7 @@ test("the catalog opens the experiment and slit presets change only the current 
   expect((await width(page, "reference")) / widest[1]).toBeCloseTo(2 / 1.2, 10);
 });
 
-test("strip and chart share a draggable probe, keyboard controls and dark-fringe guides", async ({
+test("strip and chart share a draggable probe, keyboard controls, optical path and dark-fringe guides", async ({
   page,
 }) => {
   await open(page);
@@ -101,12 +101,17 @@ test("strip and chart share a draggable probe, keyboard controls and dark-fringe
   await button(page, "第一暗纹").press("Enter");
   await expect(read(page, "probe")).toHaveText("8.25 mm");
   await expect(read(page, "current-intensity")).toHaveText("0.0000");
+  await button(page, "第一次极大").click();
+  await expect(read(page, "current-intensity")).toHaveText("0.0472");
+
   const bounds = await strip.boundingBox();
   await page
     .getByRole("checkbox", { name: "标记第一暗纹", exact: true })
     .uncheck();
   await expect(page.locator(".width-bracket, .central-region")).toHaveCount(0);
-  await expect(read(page, "current-intensity")).toHaveText("0.0000");
+  await expect(page.locator(".optics-schematic")).toHaveCount(1);
+  await page.getByRole("checkbox", { name: "光路示意", exact: true }).uncheck();
+  await expect(page.locator(".optics-schematic")).toHaveCount(0);
   expect(await strip.boundingBox()).toEqual(bounds);
 
   const probeSlider = slider(page, "屏上位置 x");
@@ -117,6 +122,24 @@ test("strip and chart share a draggable probe, keyboard controls and dark-fringe
   await button(page, "中央").click();
   await expect(read(page, "current-intensity")).toHaveText("1.0000");
   await expect(read(page, "reference-intensity")).toHaveText("1.0000");
+});
+
+test("orders table and explore scenarios switch views and apply curated diffraction cases", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole("tab", { name: "级次与次极大", exact: true }).click();
+  const firstSideRow = page.locator('[data-order="max-1"]');
+  await expect(firstSideRow).toBeVisible();
+  await firstSideRow.click();
+  await expect(read(page, "current-intensity")).toHaveText("0.0472");
+  await expect(firstSideRow).toHaveAttribute("data-active", "");
+
+  await page.getByRole("tab", { name: "探索", exact: true }).click();
+  await page.locator('[data-explore="narrowVsWide"]').click();
+  await expect(slider(page, "缝宽 a")).toHaveValue("40");
+  await expect(read(page, "width-ratio")).toHaveText("4.00×");
+  await expect(page.locator(".model-formula .katex")).toBeVisible();
 });
 
 test("reload restores the controls, and reset restores the default comparison", async ({
@@ -170,7 +193,7 @@ for (const viewport of [
       });
       await open(page);
       const overflowAreas = page.locator(
-        ".lab, .panel, .parameters, .reference-controls, .tools, .screen-content, .probe-controls, .readouts, .chart-content, .widths, .formula, phy-math [part='formula']",
+        ".heading, .lab, .panel, .parameters, .reference-controls, .derived-metrics, .parameter-footer, .screen-content, .layer-controls, .readouts, .timeline, .shortcuts, .chart-content, .widths, .orders-panel, .model-formula, phy-math [part='formula']",
       );
       for (const language of ["zh-CN", "en"]) {
         if (language === "en") await button(page, "切换语言").click();
@@ -189,7 +212,7 @@ for (const viewport of [
             "data-theme",
             theme,
           );
-          await expect(page.locator(".formula .katex")).toBeVisible();
+          await expect(page.locator(".model-formula .katex")).toBeVisible();
           const overflow = await overflowAreas.evaluateAll((areas) =>
             areas.flatMap((area) => {
               const rect = area.getBoundingClientRect();

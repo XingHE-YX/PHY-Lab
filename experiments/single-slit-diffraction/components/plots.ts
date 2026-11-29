@@ -1,10 +1,13 @@
-import { svg } from "lit";
+import { html, svg } from "lit";
 import { guard } from "lit/directives/guard.js";
 import type { Messages } from "../locales/messages";
 import {
   clamp,
+  limits,
+  minimum,
   profile,
   screenExtent,
+  secondaryMaximum,
   width,
   type Parameters,
 } from "../model/diffraction";
@@ -61,7 +64,7 @@ function hit(box: Box, input: Scrub) {
     @pointerup=${input.end} @pointercancel=${input.end} @lostpointercapture=${input.end} />`;
 }
 
-function tint(wavelength: number) {
+export function tint(wavelength: number) {
   const stops = [
     { wavelength: 400, hue: 266 },
     { wavelength: 460, hue: 222 },
@@ -90,6 +93,7 @@ export function pattern(parameters: Parameters, lane: Lane) {
     first: centralWidth / 2,
     centralWidth,
     slit: parameters.slit,
+    color,
     path: points
       .map(
         ({ position, intensity }) =>
@@ -110,27 +114,58 @@ export function pattern(parameters: Parameters, lane: Lane) {
 
 type Pattern = ReturnType<typeof pattern>;
 
+function opticalSchematic(settings: Parameters, current: Pattern) {
+  const cy = 44;
+  const slitX = 166;
+  const distRatio =
+    (settings.distance - limits.distance.min) /
+    (limits.distance.max - limits.distance.min);
+  const screenX = 360 + distRatio * 186;
+  const slitHalf =
+    1.8 +
+    ((settings.slit - limits.slit.min) / (limits.slit.max - limits.slit.min)) *
+      4.7;
+  const spreadHalf = clamp(7 + (current.first / screenExtent) * 26, 8, 28);
+
+  return svg`<g class="optics-schematic" aria-hidden="true">
+    <line x1="56" x2=${screenX + 12} y1=${cy} y2=${cy} class="optic-axis" />
+    <rect x="66" y=${cy - 12} width=${slitX - 68} height="24" fill=${current.color} fill-opacity="0.16" />
+    ${[92, 114, 136].map((wx) => svg`<line x1=${wx} x2=${wx} y1=${cy - 14} y2=${cy + 14} stroke=${current.color} class="optic-wave" />`)}
+    <polygon points=${`${slitX},${cy - slitHalf} ${screenX},${cy - spreadHalf} ${screenX},${cy + spreadHalf} ${slitX},${cy + slitHalf}`}
+      fill=${current.color} fill-opacity="0.18" />
+    <line x1=${slitX} x2=${screenX} y1=${cy - slitHalf} y2=${cy - spreadHalf} stroke=${current.color} class="optic-ray" />
+    <line x1=${slitX} x2=${screenX} y1=${cy + slitHalf} y2=${cy + spreadHalf} stroke=${current.color} class="optic-ray" />
+    <path d=${`M ${slitX} ${cy - 24} V ${cy - slitHalf} M ${slitX} ${cy + slitHalf} V ${cy + 24}`} class="optic-barrier" />
+    <line x1=${screenX} x2=${screenX} y1=${cy - 28} y2=${cy + 28} class="optic-screen" />
+    <line x1=${screenX} x2=${screenX} y1=${cy - spreadHalf} y2=${cy + spreadHalf} stroke=${current.color} class="optic-lobe" />
+    <text x=${slitX} y=${cy + 36} text-anchor="middle" class="optic-caption">a = ${settings.slit} μm</text>
+    <text x=${(slitX + screenX) / 2} y=${cy - 19} text-anchor="middle" class="optic-caption">L = ${settings.distance.toFixed(2)} m</text>
+  </g>`;
+}
+
 function strip(
   lane: Lane,
-  profile: Pattern,
+  profileData: Pattern,
   intensity: number,
   top: number,
   cursor: number,
   guides: boolean,
   t: Messages,
 ) {
-  const bottom = top + 56;
-  const leftMark = xAt(-profile.first, screenRange);
-  const rightMark = xAt(profile.first, screenRange);
-  return svg`<g class=${`strip ${lane}`} data-strip=${lane} data-probe-intensity=${intensity} data-width=${profile.centralWidth}>
-    <text x=${screenRange.left} y=${top - 12} class="strip-label">${t[lane]} · ${profile.slit} μm</text>
-    <rect x=${screenRange.left} y=${top} width=${screenRange.right - screenRange.left} height="56" rx="2" class="screen-base" />
-    <rect x=${screenRange.left} y=${top} width=${screenRange.right - screenRange.left} height="56" rx="2" fill=${`url(#fringe-${lane})`} />
+  const height = 50;
+  const bottom = top + height;
+  const leftMark = xAt(-profileData.first, screenRange);
+  const rightMark = xAt(profileData.first, screenRange);
+  return svg`<g class=${`strip ${lane}`} data-strip=${lane} data-probe-intensity=${intensity} data-width=${profileData.centralWidth}>
+    <text x=${screenRange.left} y=${top - 9} class="strip-label">${t[lane]} · ${profileData.slit} μm</text>
+    <text x=${screenRange.right} y=${top - 9} text-anchor="end" class="strip-meta">W = ${profileData.centralWidth.toFixed(2)} mm</text>
+    <rect x=${screenRange.left} y=${top} width=${screenRange.right - screenRange.left} height=${height} rx="2" class="screen-base" />
+    <rect x=${screenRange.left} y=${top} width=${screenRange.right - screenRange.left} height=${height} rx="2" fill=${`url(#fringe-${lane})`} />
     ${
       guides
         ? svg`
-      <path class="minima-on-screen" d=${`M ${leftMark} ${top + 42} V ${bottom} M ${rightMark} ${top + 42} V ${bottom}`} />
-      <path class="width-bracket" d=${`M ${leftMark} ${bottom + 4} V ${bottom + 12} H ${rightMark} V ${bottom + 4}`} />
+      <path class="minima-on-screen" d=${`M ${leftMark} ${top + 36} V ${bottom} M ${rightMark} ${top + 36} V ${bottom}`} />
+      <path class="width-bracket" d=${`M ${leftMark} ${bottom + 4} V ${bottom + 11} H ${rightMark} V ${bottom + 4}`} />
     `
         : svg``
     }
@@ -139,28 +174,33 @@ function strip(
 }
 
 export function screen(
+  settings: Parameters,
   current: Pattern,
   reference: Pattern,
   probe: number,
   intensities: readonly [number, number],
   guides: boolean,
+  opticsDiagram: boolean,
   input: Scrub,
   t: Messages,
 ) {
   const cursor = xAt(probe, screenRange);
+  const top1 = opticsDiagram ? 114 : 66;
+  const top2 = opticsDiagram ? 202 : 172;
   return svg`<svg class="fringe-screen" viewBox="0 0 600 324" role="img" aria-label=${t.screen} data-probe=${probe}>
     <defs>${guard([current], () => current.gradient)}${guard([reference], () => reference.gradient)}</defs>
-    ${strip("current", current, intensities[0], 62, cursor, guides, t)}
-    ${strip("reference", reference, intensities[1], 175, cursor, guides, t)}
-    <line class="axis" x1=${screenRange.left} x2=${screenRange.right} y1="265" y2="265" />
+    ${opticsDiagram ? opticalSchematic(settings, current) : svg``}
+    ${strip("current", current, intensities[0], top1, cursor, guides, t)}
+    ${strip("reference", reference, intensities[1], top2, cursor, guides, t)}
+    <line class="axis" x1=${screenRange.left} x2=${screenRange.right} y1="274" y2="274" />
     ${ticks.map(
       (position) => svg`
-      <line class="axis" x1=${xAt(position, screenRange)} x2=${xAt(position, screenRange)} y1="265" y2="272" />
-      <text class="axis-label" x=${xAt(position, screenRange)} y="290" text-anchor="middle">${position}</text>`,
+      <line class="axis" x1=${xAt(position, screenRange)} x2=${xAt(position, screenRange)} y1="274" y2="281" />
+      <text class="axis-label" x=${xAt(position, screenRange)} y="297" text-anchor="middle">${position}</text>`,
     )}
-    <path class="probe-indicator" d=${`M ${cursor - 5} 254 h 10 l -5 8 z`} />
-    <text class="axis-label" x=${screenRange.right} y="309" text-anchor="end">x (mm)</text>
-    ${hit({ ...screenRange, top: 62, bottom: 265 }, input)}
+    <path class="probe-indicator" d=${`M ${cursor - 5} 263 h 10 l -5 8 z`} />
+    <text class="axis-label" x=${screenRange.right} y="314" text-anchor="end">x (mm)</text>
+    ${hit({ ...screenRange, top: top1, bottom: 274 }, input)}
   </svg>`;
 }
 
@@ -174,12 +214,13 @@ export function intensityChart(
   input: Scrub,
   t: Messages,
 ) {
-  const plot = { ...chartRange, top: 23, bottom: height - 42 };
+  const viewHeight = Math.max(156, Math.round(height));
+  const plot = { ...chartRange, top: 21, bottom: viewHeight - 36 };
   const plotHeight = plot.bottom - plot.top;
   const yAt = (intensity: number) => plot.bottom - intensity * plotHeight;
   const cursor = xAt(probe, plot);
-  return svg`<svg class="intensity-chart" viewBox=${`0 0 ${chartWidth} ${height}`} role="img" aria-label=${t.analysis} data-probe=${probe}>
-    <text class="axis-label" x=${plot.left} y="15">I/I₀</text>
+  return svg`<svg class="intensity-chart" viewBox=${`0 0 ${chartWidth} ${viewHeight}`} role="img" aria-label=${t.analysis} data-probe=${probe}>
+    <text class="axis-label" x=${plot.left} y="14">I/I₀</text>
     ${
       guides
         ? svg`<rect class="central-region" x=${xAt(-current.first, plot)} y=${plot.top}
@@ -189,21 +230,126 @@ export function intensityChart(
     ${[0, 0.25, 0.5, 0.75, 1].map(
       (value) => svg`
       <line class=${value === 0 ? "axis" : "grid-line"} x1=${plot.left} x2=${plot.right} y1=${yAt(value)} y2=${yAt(value)} />
-      <text class="axis-label" x="39" y=${yAt(value) + 4} text-anchor="end">${value.toFixed(2)}</text>`,
+      <text class="axis-label" x="39" y=${yAt(value) + 3.5} text-anchor="end">${value.toFixed(2)}</text>`,
     )}
     ${ticks.map(
       (position) => svg`
       <line class="grid-line" x1=${xAt(position, plot)} x2=${xAt(position, plot)} y1=${plot.top} y2=${plot.bottom} />
-      <text class="axis-label" x=${xAt(position, plot)} y=${plot.bottom + 18} text-anchor="middle">${position}</text>`,
+      <text class="axis-label" x=${xAt(position, plot)} y=${plot.bottom + 15} text-anchor="middle">${position}</text>`,
     )}
     <g transform=${`translate(0 ${plot.bottom}) scale(1 ${-plotHeight})`}>
       <polyline class="trace reference" points=${reference.path} />
       <polyline class="trace current" points=${current.path} />
     </g>
     <line class="chart-probe" x1=${cursor} x2=${cursor} y1=${plot.top} y2=${plot.bottom} />
-    <circle class="reading reference" data-curve="reference" data-intensity=${intensities[1]} cx=${cursor} cy=${yAt(intensities[1])} r="5" />
+    <circle class="reading reference" data-curve="reference" data-intensity=${intensities[1]} cx=${cursor} cy=${yAt(intensities[1])} r="4.8" />
     <circle class="reading current" data-curve="current" data-intensity=${intensities[0]} cx=${cursor} cy=${yAt(intensities[0])} r="3" />
-    <text class="axis-label" x=${plot.right} y=${height - 5} text-anchor="end">x (mm)</text>
+    <text class="axis-label" x=${plot.right} y=${plot.bottom + 29} text-anchor="end">x (mm)</text>
     ${hit(plot, input)}
   </svg>`;
+}
+
+export function ordersTable(
+  settings: Parameters,
+  probe: number,
+  onSelect: (position: number) => void,
+  t: Messages,
+) {
+  const m1 = minimum(settings, 1);
+  const m2 = minimum(settings, 2);
+  const m3 = minimum(settings, 3);
+  const s1 = secondaryMaximum(settings, 1);
+  const s2 = secondaryMaximum(settings, 2);
+
+  const rows = [
+    {
+      id: "dark-1",
+      label: t.darkOrder(1),
+      position: m1,
+      betaPi: "1.00",
+      intensity: 0,
+    },
+    {
+      id: "max-1",
+      label: t.sideMaxOrder(1),
+      position: s1?.position ?? null,
+      betaPi: "1.43",
+      intensity: s1?.intensity ?? null,
+    },
+    {
+      id: "dark-2",
+      label: t.darkOrder(2),
+      position: m2,
+      betaPi: "2.00",
+      intensity: 0,
+    },
+    {
+      id: "max-2",
+      label: t.sideMaxOrder(2),
+      position: s2?.position ?? null,
+      betaPi: "2.46",
+      intensity: s2?.intensity ?? null,
+    },
+    {
+      id: "dark-3",
+      label: t.darkOrder(3),
+      position: m3,
+      betaPi: "3.00",
+      intensity: 0,
+    },
+  ];
+
+  return html`<div class="orders-panel">
+    <table class="orders-table" aria-label=${t.ordersTab}>
+      <thead>
+        <tr>
+          <th scope="col">${t.ordersKind}</th>
+          <th scope="col">${t.ordersPos}</th>
+          <th scope="col">${t.ordersBeta}</th>
+          <th scope="col">${t.ordersIntensity}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map((row) => {
+          const inScreen =
+            row.position !== null && Math.abs(row.position) <= screenExtent;
+          const active =
+            inScreen &&
+            row.position !== null &&
+            Math.abs(Math.abs(probe) - row.position) < 0.08;
+          return html`<tr
+            class=${inScreen ? "order-row clickable" : "order-row disabled"}
+            data-order=${row.id}
+            ?data-active=${active}
+            tabindex=${inScreen ? "0" : "-1"}
+            @click=${() => {
+              if (inScreen && row.position !== null) onSelect(row.position);
+            }}
+            @keydown=${(event: KeyboardEvent) => {
+              if (
+                inScreen &&
+                row.position !== null &&
+                (event.key === "Enter" || event.key === " ")
+              ) {
+                event.preventDefault();
+                onSelect(row.position);
+              }
+            }}
+          >
+            <th scope="row">${row.label}</th>
+            <td>
+              ${
+                row.position === null
+                  ? "—"
+                  : `±${row.position.toFixed(2)}${inScreen ? "" : "*"}`
+              }
+            </td>
+            <td>${row.betaPi}</td>
+            <td>${row.intensity === null ? "—" : row.intensity.toFixed(4)}</td>
+          </tr>`;
+        })}
+      </tbody>
+    </table>
+    <p class="panel-hint">${t.ordersHint}</p>
+  </div>`;
 }
