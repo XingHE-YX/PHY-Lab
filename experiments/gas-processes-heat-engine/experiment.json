@@ -1,0 +1,28 @@
+{
+  "id": "gas-processes-heat-engine",
+  "version": "0.1.0",
+  "apiVersion": 2,
+  "apiRevision": 0,
+  "stateVersion": 1,
+  "title": {
+    "zh-CN": "气体过程与热机循环",
+    "en": "Gas processes and heat engines"
+  },
+  "description": {
+    "zh-CN": "用活塞和 P–V 图观察卡诺循环中的吸放热与做功，测量净功和热效率。",
+    "en": "Follow a Carnot cycle with a piston and a pressure–volume diagram to measure heat, work, and efficiency."
+  },
+  "author": [{ "name": "XingHE-YX" }],
+  "thumbnail": {
+    "light": "assets/thumbnail-light.svg",
+    "dark": "assets/thumbnail-dark.svg"
+  },
+  "catagory": {
+    "id": "thermodynamics",
+    "title": { "zh-CN": "热学", "en": "Thermodynamics" }
+  },
+  "tags": {
+    "zh-CN": ["理想气体", "卡诺循环", "热效率"],
+    "en": ["Ideal gas", "Carnot cycle", "Thermal efficiency"]
+  }
+}
