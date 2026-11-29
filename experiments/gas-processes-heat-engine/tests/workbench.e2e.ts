@@ -107,6 +107,33 @@ test("cycling returns to A, reveals net work and efficiency, and resets when a c
   await expect(read(page, "efficiency")).toHaveText("57.1%");
 });
 
+test("multi-cycle switching, T–S diagram, energy ledger and explore presets work together", async ({
+  page,
+}) => {
+  await open(page);
+  // Switch to T-S diagram and verify SVG renders
+  await page.getByRole("tab", { name: "T–S 图", exact: true }).click();
+  await expect(page.locator(".ts-chart")).toBeVisible();
+
+  // Switch to Energy flow ledger and click stage 2
+  await page.getByRole("tab", { name: "能流账本", exact: true }).click();
+  await expect(page.locator(".sankey-bar")).toBeVisible();
+  await page.locator(".ledger-row").nth(2).click();
+  await expect(page.locator(".phase")).toContainText("C → D");
+
+  // Switch to Otto cycle and complete loop
+  await page.locator('[data-cycle="otto"]').click();
+  await page.getByRole("tab", { name: "P–V 图", exact: true }).click();
+  await progress(page).press("End");
+  await expect(read(page, "efficiency")).toHaveText("37.0%");
+
+  // Load Explore scenario
+  await page.getByRole("tab", { name: "探索", exact: true }).click();
+  await page.locator('[data-explore="highTemp"]').click();
+  await expect(read(page, "efficiency")).toHaveText("57.1%");
+  await expect(page.locator(".formula .katex")).toBeVisible();
+});
+
 test("half-speed playback can pause, resume and stop after one full loop", async ({
   page,
 }) => {
@@ -169,7 +196,7 @@ for (const viewport of [
             theme,
           );
           const areas = page.locator(
-            ".workbench, .workbench .panel, .parameters, .stages, .tools, .scene, .state-readouts, .playback, .plot-wrap, .summary, .formula, phy-math [part='formula']",
+            ".heading, .workbench, .workbench .panel, .mode-bar, .parameters, .stages, .tools, .scene, .layer-controls, .state-readouts, .playback, .plot-wrap, .summary, .energy-panel, .formula, phy-math [part='formula']",
           );
           await expect(page.locator(".formula .katex")).toBeVisible();
           const overflow = await areas.evaluateAll((nodes) =>

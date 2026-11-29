@@ -66,6 +66,23 @@ test("signed integral of the P–V loop agrees with cycle net work and heat bala
   expect(observe(cycle, 3.999).efficiency).toBeNull();
 });
 
+test("otto and stirling cycles satisfy the first law, close in entropy, and never exceed Carnot efficiency", () => {
+  for (const cycleType of ["otto", "stirling"] as const) {
+    for (const gasType of ["monatomic", "diatomic"] as const) {
+      const cycle = makeCycle(defaults, cycleType, gasType);
+      const end = observe(cycle, 4);
+      expect(end.point.volume).toBeCloseTo(cycle.points[0].volume, 9);
+      expect(end.point.temperature).toBeCloseTo(cycle.points[0].temperature, 9);
+      expect(end.point.entropy).toBeCloseTo(0, 9);
+      expect(end.totalWork).toBeCloseTo(end.heatIn - end.heatOut, 8);
+      expect(end.totalWork).toBeGreaterThan(0);
+      expect(end.efficiency!).toBeLessThan(cycle.carnotLimit);
+    }
+  }
+  const ottoMono = makeCycle(defaults, "otto", "monatomic");
+  expect(ottoMono.fullEfficiency).toBeCloseTo(1 - 2 ** (1 - 5 / 3), 10);
+});
+
 test("all parameter extremes stay finite and efficiency depends only on reservoir temperatures", () => {
   for (const hot of [limits.hot.min, limits.hot.max]) {
     for (const cold of [limits.cold.min, limits.cold.max]) {
@@ -90,26 +107,43 @@ test("all parameter extremes stay finite and efficiency depends only on reservoi
 });
 
 test("malformed snapshots recover bounded inputs and valid observations round trip", () => {
-  expect(normalizeSnapshot(null)).toEqual({
+  const initial = {
     settings: defaults,
     progress: 0,
     slow: false,
-  });
+    cycleType: "carnot" as const,
+    gasType: "monatomic" as const,
+    showMolecules: true,
+    showIsotherms: true,
+    showFlows: true,
+    view: "pv" as const,
+    support: "formula" as const,
+  };
+  expect(normalizeSnapshot(null)).toEqual(initial);
   expect(
     normalizeSnapshot({
       settings: { hot: "bad", cold: 9, ratio: 2.42 },
       progress: Infinity,
       slow: 1,
+      cycleType: "invalid",
+      gasType: "noble",
+      view: "unknown",
     }),
   ).toEqual({
+    ...initial,
     settings: { hot: 600, cold: 275, ratio: 2.4 },
-    progress: 0,
-    slow: false,
   });
   const saved = normalizeSnapshot({
     settings: { hot: 700, cold: 400, ratio: 3 },
     progress: 2.314,
     slow: true,
+    cycleType: "otto",
+    gasType: "diatomic",
+    showMolecules: false,
+    showIsotherms: false,
+    showFlows: false,
+    view: "ts",
+    support: "explore",
   });
   expect(normalizeSnapshot(JSON.parse(JSON.stringify(saved)))).toEqual(saved);
   expect(normalizeSnapshot({ progress: 6 }).progress).toBe(4);
