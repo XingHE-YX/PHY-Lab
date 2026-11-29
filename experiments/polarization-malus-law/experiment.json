@@ -1,0 +1,28 @@
+{
+  "id": "polarization-malus-law",
+  "version": "0.1.0",
+  "apiVersion": 2,
+  "apiRevision": 0,
+  "stateVersion": 1,
+  "title": {
+    "zh-CN": "偏振与马吕斯定律",
+    "en": "Polarization and Malus’s law"
+  },
+  "description": {
+    "zh-CN": "旋转检偏器，对照屏上透射亮度、相对光强和马吕斯定律曲线。",
+    "en": "Rotate the analyzer and compare transmitted brightness with the intensity predicted by Malus’s law."
+  },
+  "author": [{ "name": "XingHE-YX" }],
+  "thumbnail": {
+    "light": "assets/thumbnail-light.svg",
+    "dark": "assets/thumbnail-dark.svg"
+  },
+  "catagory": {
+    "id": "optics",
+    "title": { "zh-CN": "光学", "en": "Optics" }
+  },
+  "tags": {
+    "zh-CN": ["偏振", "马吕斯定律", "光强"],
+    "en": ["Polarization", "Malus’s law", "Intensity"]
+  }
+}
