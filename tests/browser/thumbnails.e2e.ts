@@ -14,8 +14,11 @@ test("themed thumbnails follow system and manual themes offline while fixed thum
 }) => {
   const original = await readFile(join(dist, "catalog.json"), "utf8");
   const catalog = JSON.parse(original) as Catalog;
-  const themed = catalog.experiments[0],
-    fixed = catalog.experiments[1];
+  const [themed, fixed] = catalog.experiments.filter(
+    (entry) => typeof entry.thumbnail === "string",
+  );
+  if (!themed || !fixed)
+    throw new Error("This fixture requires two fixed thumbnails");
   const own = JSON.parse(
     await readFile(join(dist, themed.manifest.slice(1)), "utf8"),
   ) as ExperimentManifest;

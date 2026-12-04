@@ -1,14 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
-import type { ExperimentPage } from "../../src/pages/experiment-page";
-import type { YoungExperiment } from "../../experiments/young-double-slit/experiment";
-import type { Snapshot } from "../../experiments/young-double-slit/model/snapshot";
-import {
-  at,
-  derived,
-  defaults,
-  fringePosition,
-} from "../../experiments/young-double-slit/model/physics";
-import { settingsPage } from "./helpers/settings";
+import type { ExperimentPage } from "../../../src/pages/experiment-page";
+import type { YoungExperiment } from "../experiment";
+import type { Snapshot } from "../model/snapshot";
+import { at, derived, defaults, fringePosition } from "../model/physics";
+import { settingsPage } from "../../../tests/browser/helpers/settings";
 
 const key = "phy-lab:experiment:young-double-slit:state:1";
 async function open(page: Page) {

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
-import type { Snapshot } from "../../experiments/charged-particle-magnetic-field/model/snapshot";
-import type { ExperimentPage } from "../../src/pages/experiment-page";
-import { settingsPage } from "./helpers/settings";
+import type { Snapshot } from "../model/snapshot";
+import type { ExperimentPage } from "../../../src/pages/experiment-page";
+import { settingsPage } from "../../../tests/browser/helpers/settings";
 
 const id = "charged-particle-magnetic-field";
 const title = "带电粒子在磁场中的运动";
