@@ -1,0 +1,228 @@
+import type { Locale } from "../../../src/infra/platform/protocols/v2";
+import type { ExplorePreset, MetalId } from "../model/photoelectric";
+
+const en = {
+  title: "Photoelectric effect",
+  subtitle: "Photon frequency sets Kₘₐₓ; irradiance scales photocurrent",
+  modelNote: "Einstein photoelectric equation · Ideal retarding bias",
+  settings: "Settings",
+  metalLabel: "Cathode metal",
+  metals: {
+    cesium: "Cesium",
+    sodium: "Sodium",
+    calcium: "Calcium",
+    zinc: "Zinc",
+  } satisfies Record<MetalId, string>,
+  frequency: "Light frequency f",
+  intensity: "Relative irradiance",
+  reverse: "Retarding voltage Uᵣ",
+  cutoff: "f₀ =",
+  workFunction: "φ =",
+  presets: "Threshold and stopping point",
+  belowPreset: "Below f₀",
+  thresholdPreset: "At cutoff",
+  stoppingPreset: "Go to stopping voltage",
+  reset: "Reset experiment",
+  help: "Model & controls",
+  footerHint: "Switch metals or drag either chart to test Einstein’s law.",
+  apparatus: "Photoelectric tube",
+  cathode: "Photocathode",
+  collector: "Collector",
+  source: "Light source",
+  uv: "UV (violet)",
+  wavelength: "Wavelength λ",
+  current: "Photocurrent I",
+  photon: "Photon energy hf",
+  kinetic: "Max energy Kₘₐₓ",
+  stopping: "Stopping Uₛ",
+  showParticles: "Photon/e⁻ flow",
+  showTracks: "Tracks",
+  playAnim: "Animate",
+  pauseAnim: "Pause",
+  views: "Observation plots",
+  currentView: "I–U curve",
+  energyView: "Kₘₐₓ–f curve",
+  wellView: "Energy well",
+  currentTrace: "Live",
+  referenceTrace: "Reference",
+  pin: "Save live curve as reference",
+  logSample: "Log point",
+  clearSamples: "Clear",
+  slopeFit: "Fitted h",
+  currentNote:
+    "At fixed frequency, current scales with irradiance. Frequency sets the stopping voltage.",
+  energyNote:
+    "All metals share the exact slope h; only the cutoff f₀ shifts with work function φ.",
+  wellNote:
+    "A single photon must supply at least φ to free an electron; surplus becomes Kₘₐₓ.",
+  wellPhoton: "Photon hf",
+  wellWork: "Work φ",
+  wellKinetic: "Surplus Kₘₐₓ",
+  wellBarrier: "Barrier eUᵣ",
+  wellTableMetal: "Metal",
+  wellTableCutoff: "f₀ (THz)",
+  wellTableWork: "φ (eV)",
+  wellTableHint: "Click any metal row to swap the photocathode.",
+  supportLabel: "Formula and explore",
+  formulaTab: "Formula",
+  exploreTab: "Explore",
+  exploreHint:
+    "Load a curated case to test cutoff thresholds, irradiance scaling, and metal work functions.",
+  loadScenario: "Load scenario",
+  scenarios: {
+    belowCutoff: {
+      title: "Bright light below cutoff (zero current)",
+      detail:
+        "Set f = 500 THz < 550 THz at 100% irradiance: even maximum brightness releases zero electrons.",
+    },
+    doubleIntensity: {
+      title: "Double irradiance, same stopping voltage",
+      detail:
+        "Compare 100% vs 50% irradiance at 800 THz: photocurrent doubles while Uₛ stays fixed at 1.034 V.",
+    },
+    compareZinc: {
+      title: "Switch to Zinc (UV threshold, same slope h)",
+      detail:
+        "Zinc requires deep UV (f₀ = 880 THz), shifting the intercept while preserving the universal slope h.",
+    },
+    stoppingWell: {
+      title: "Energy well at the stopping threshold",
+      detail:
+        "Inspect the energy diagram when eUᵣ = Kₘₐₓ: electrons escape the metal but turn back just before the collector.",
+    },
+  } satisfies Record<ExplorePreset["id"], { title: string; detail: string }>,
+  status: {
+    dark: "Light off",
+    below: "Below cutoff",
+    threshold: "At cutoff",
+    stopped: "Current stopped",
+    collected: "Photocurrent flowing",
+  },
+  sceneHint: {
+    dark: "Turn up the irradiance to illuminate the cathode.",
+    below: "Each photon has too little energy to release an electron.",
+    threshold:
+      "At the cutoff, the excess energy and collected current are zero.",
+    stopped: "Electrons leave the cathode and turn back before the collector.",
+    collected: "Solid paths reach the collector. Dashed paths turn back.",
+  },
+  helpBody: [
+    "Monochromatic light illuminates a selectable metal photocathode (default Sodium with a 550 THz cutoff). The collector is held at a lower potential than the cathode. At zero retarding voltage, this model collects all emitted electrons.",
+    "Above cutoff, the electron yield per photon is constant and initial energies along the field are uniformly distributed up to Kₘₐₓ. This gives a simplified linear current curve. The drawn tracks and particles illustrate the paths and the meter shows the calculated current.",
+    "Relative irradiance measures energy per area per time. At fixed frequency, more light gives proportionally more current. At fixed irradiance, higher frequency gives fewer photons per second, while the fastest electrons gain more kinetic energy and require a higher stopping voltage.",
+    "Switch cathode metals to verify that all metals share the universal slope h on the Kₘₐₓ–f diagram. Save a reference curve, log points to fit h, or inspect the quantum energy well. Drag horizontally in either plot, or use the sliders and keyboard.",
+  ],
+};
+
+const zh: typeof en = {
+  title: "光电效应",
+  subtitle: "入射光频率决定最大初动能，光强仅改变饱和光电流",
+  modelNote: "爱因斯坦光电方程 · 理想反向遏止区模型",
+  settings: "实验条件",
+  metalLabel: "阴极金属",
+  metals: {
+    cesium: "铯",
+    sodium: "钠",
+    calcium: "钙",
+    zinc: "锌",
+  },
+  frequency: "入射光频率 f",
+  intensity: "相对光强",
+  reverse: "反向电压 Uᵣ",
+  cutoff: "截止 f₀",
+  workFunction: "逸出功 φ",
+  presets: "截止与遏止",
+  belowPreset: "截止以下",
+  thresholdPreset: "到截止频率",
+  stoppingPreset: "到遏止电压",
+  reset: "重置实验",
+  help: "模型与操作",
+  footerHint: "切换金属或拖动右侧曲线，验证爱因斯坦光电方程。",
+  apparatus: "光电管",
+  cathode: "光阴极",
+  collector: "收集极",
+  source: "入射光",
+  uv: "紫外光（示意色）",
+  wavelength: "波长 λ",
+  current: "光电流 I",
+  photon: "光子能量 hf",
+  kinetic: "最大初动能 Kₘₐₓ",
+  stopping: "遏止电压 Uₛ",
+  showParticles: "动态粒子",
+  showTracks: "轨迹线",
+  playAnim: "动画",
+  pauseAnim: "暂停",
+  views: "观察曲线",
+  currentView: "光电流与电压",
+  energyView: "初动能与频率",
+  wellView: "能级跃迁",
+  currentTrace: "当前",
+  referenceTrace: "参照",
+  pin: "将当前曲线设为参照",
+  logSample: "记录测点",
+  clearSamples: "清空",
+  slopeFit: "拟合斜率 h",
+  currentNote: "固定频率时，光电流与光强成正比；频率决定遏止电压。",
+  energyNote:
+    "不同金属直线斜率恒等于普朗克常数 h，仅截止频率 f₀ 随逸出功平移。",
+  wellNote:
+    "单个光子能量必须超过逸出功 φ 才能打出电子，余量转化为最大初动能 Kₘₐₓ。",
+  wellPhoton: "光子 hf",
+  wellWork: "逸出功 φ",
+  wellKinetic: "初动能 Kₘₐₓ",
+  wellBarrier: "反向势垒 eUᵣ",
+  wellTableMetal: "阴极金属",
+  wellTableCutoff: "f₀ (THz)",
+  wellTableWork: "φ (eV)",
+  wellTableHint: "点击任一金属行可即时更换光阴极材料。",
+  supportLabel: "公式与探索",
+  formulaTab: "公式",
+  exploreTab: "探索",
+  exploreHint: "一键载入典型近代物理情境，验证截止频率、光强比例与普朗克斜率。",
+  loadScenario: "载入此情境",
+  scenarios: {
+    belowCutoff: {
+      title: "截止频率以下强光零电流",
+      detail:
+        "设定 500 THz（低于钠的 550 THz）且光强拉满至 100%，单光子能量不足，光电流严格为零。",
+    },
+    doubleIntensity: {
+      title: "光强加倍，遏止电压不变",
+      detail:
+        "800 THz 下将光强从 50% 提高至 100%：饱和光电流翻倍，而遏止电压仍锁定在 1.034 V。",
+    },
+    compareZinc: {
+      title: "切换锌阴极（深紫外阈值，斜率 h 恒定）",
+      detail:
+        "锌的截止频率高达 880 THz，直线整体右移但与其他金属严格平行，验证普朗克常数普适性。",
+    },
+    stoppingWell: {
+      title: "能级跃迁图：观察遏止临界态",
+      detail:
+        "切入能级图对比 eUᵣ = Kₘₐₓ 的临界瞬间：电子虽能逃逸金属，但在收集极前刚好减速折返。",
+    },
+  },
+  status: {
+    dark: "光源关闭",
+    below: "低于截止频率",
+    threshold: "到达截止频率",
+    stopped: "光电流被遏止",
+    collected: "有光电流",
+  },
+  sceneHint: {
+    dark: "调高光强，照亮光阴极。",
+    below: "单个光子的能量不足以使电子逸出。",
+    threshold: "光子能量恰好等于逸出功，收集电流为零。",
+    stopped: "电子已逸出，受反向电场作用折返，无法到达收集极。",
+    collected: "实线到达收集极，虚线表示电子折返。",
+  },
+  helpBody: [
+    "单色光照射可选金属光阴极（默认钠阴极，截止频率 550 THz）。反向电压取光阴极与收集极的电势差，收集极电势较低。模型在零反向电压时收集所有逸出的电子。",
+    "高于截止频率时，每个光子的平均出射电子数取常数。沿电场方向的初动能在零和最大初动能之间均匀分布，因此反向区的电流曲线简化为直线。动态粒子与轨迹用来示意电子运动，电流以仪表读数为准。",
+    "光强指单位面积、单位时间接收的光能。固定频率时，电流随光强成比例变化。固定光强时，频率升高意味着单位时间入射的光子减少，同时最大初动能与遏止电压升高。",
+    "切换不同阴极金属可在初动能-频率图中对比等斜率平行直线。可固定参照曲线、记录测点拟合普朗克斜率或查看量子能级跃迁图；在两张图上均可横向拖动游标。",
+  ],
+};
+
+export type Messages = typeof en;
+export const messages = (locale: Locale) => (locale === "en" ? en : zh);
