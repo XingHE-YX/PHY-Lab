@@ -180,4 +180,97 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "電磁誘導とレンツの法則",
+  subtitle: "磁場を動かし、磁束の変化を観察",
+  modelNote: "軸上の磁気双極子 · 自己誘導なし · 抵抗あり",
+  parameters: "コイルと磁石",
+  turns: "巻き数 N",
+  resistance: "抵抗 R",
+  polarity: "コイル側の磁極",
+  north: "N 極",
+  south: "S 極",
+  resetHint: "設定を変更すると現在位置から新しく記録します。",
+  demo: "デモ：接近・静止・後退",
+  help: "モデルと操作",
+  bench: "磁石とコイル",
+  fields: "磁力線",
+  coilInsetToggle: "コイルの正面図",
+  dragHint: "レールに沿って磁石をドラッグ（矢印キーも可）",
+  magnet: "磁石の位置",
+  keyboard:
+    "→ で接近、← で後退します。Home は最も近い位置、End は最も遠い位置、Space は停止です。",
+  coil: "閉じたコイル",
+  external: "磁石の磁場",
+  induced: "誘導磁場",
+  coilView: "磁石側から見た向き",
+  distance: "距離 d",
+  speed: "速度 v",
+  fluxLinkage: "磁束鎖交数 NΦ",
+  peakEmf: "最大 |ε|",
+  flux: "磁束",
+  emf: "起電力",
+  current: "電流",
+  fluxReadout: "1 巻き当たりの磁束",
+  clockwise: "時計回り",
+  counterclockwise: "反時計回り",
+  noCurrent: "電流なし",
+  approaching: "接近中",
+  retreating: "後退中",
+  stationary: "静止",
+  recording: "記録中",
+  playing: "再生中",
+  ready: "記録できます",
+  paused: "一時停止中",
+  recorded: "記録済み",
+  full: "記録上限",
+  play: "再生",
+  pause: "一時停止",
+  stop: "磁石を止める",
+  reset: "記録を消去",
+  rate: "再生速度",
+  timeline: "再生時刻",
+  momentsLabel: "観測点",
+  approach: "接近",
+  hold: "静止",
+  retreat: "後退",
+  start: "開始",
+  peak: "起電力のピーク",
+  end: "終了",
+  observe: "観測",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  tasksTab: "探究",
+  fluxRefNote: "破線：規格化した Φ(t)",
+  chartDragHint:
+    "グラフをドラッグするか、時刻のスライダーで再生位置を変えます。",
+  tasksHint: "プリセットを実行し、磁極の反転、巻き数、抵抗の影響を比べます。",
+  runScenario: "実行する",
+  scenarioN: "N 極 · 接近・静止・後退",
+  scenarioNDesc:
+    "接近時は起電力が正、磁束が一定の区間はゼロ、後退時は負になります。",
+  scenarioS: "S 極をコイルに向ける",
+  scenarioSDesc:
+    "磁石を反転すると、磁束・起電力・誘導電流の符号が逆になります。",
+  scenarioTurns: "巻き数を 2 倍 · N = 240",
+  scenarioTurnsDesc:
+    "N を 2 倍にしても 1 巻き当たりの磁束は一定で、誘導起電力と電流が 2 倍になります。",
+  scenarioResistance: "抵抗を増やす · R = 45 Ω",
+  scenarioResistanceDesc:
+    "R を 3 倍にすると、誘導起電力は変わらず、誘導電流は 1/3 になります。",
+  fluxHint:
+    "1 巻き当たりの磁束を符号付きで示します。磁石が静止していても磁束はあります。",
+  emfHint:
+    "起電力は磁束が変わる速さで決まります。磁石を止めると起電力がゼロになります。",
+  currentHint:
+    "磁石側から見て反時計回りを正とします。運動方向か磁極を反転すると電流の向きも逆になります。",
+  helpBody: [
+    "棒磁石はコイルの軸上にある磁気双極子、閉じたコイルは同一の円形の巻線の集まりとします。自己誘導とコイルから磁石への影響を無視し、電流は起電力を抵抗で割って求めます。",
+    "正の法線は磁石を向き、正の電流は磁石側から見て反時計回りです。N 極を向けると、接近時には左面が N 極になるよう反時計回りに、後退時には左面が S 極になるよう時計回りに流れます。磁極を入れ替えると両者の符号が反転します。",
+    "レール上で磁石をドラッグし、位置を保つと磁束が横ばいになり、起電力はゼロになります。← / → で後退・接近、Home / End で最も近い位置・遠い位置、Space で停止します。",
+    "記録は実時間で進み、磁石から手を離すと停止します。再生速度を変えても記録された速度や誘導は変わりません。再生位置はグラフのドラッグや時刻のスライダーで変更できます。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

@@ -155,4 +155,85 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "振動の合成とうなり",
+  subtitle: "同じ軸に沿う二つの単振動",
+  modelNote: "同一直線上 · 減衰なし · 線形",
+  parameters: "振動源の設定",
+  playingStatus: "再生中",
+  pausedStatus: "停止中",
+  first: "振動源 1",
+  second: "振動源 2",
+  amplitudeFirst: "振幅 A₁",
+  amplitudeSecond: "振幅 A₂",
+  frequencyFirst: "周波数 f₁",
+  frequencySecond: "周波数 f₂",
+  phaseSecond: "初期位相 φ₂",
+  resetHint:
+    "設定を変えると t = 0 で停止します。振動源 1 の初期位相は 0° です。",
+  gap: "周波数差",
+  beatPeriod: "うなりの周期",
+  maxAmplitude: "R の最大値",
+  minAmplitude: "R の最小値",
+  close: "等振幅",
+  unequal: "異なる振幅",
+  locked: "同じ周波数",
+  slow: "ゆっくりしたうなり",
+  taskClose:
+    "等振幅で Δf = 0.20 Hz のとき、合成振動は 5.00 s ごとに完全に打ち消し合います。",
+  taskUnequal: "振幅が異なると、逆位相でも包絡線の振幅は 1.50 cm 残ります。",
+  taskLocked:
+    "周波数が等しく、位相差が 180° で一定なので、振動は常に打ち消し合います。",
+  taskSlow:
+    "振動自体の周波数を高くし、Δf = 0.10 Hz にすると、速い振動と 10.00 s 周期のうなりを見分けられます。",
+  tasksHint:
+    "プリセットを読み込み、周波数差と振幅比がうなりにどう影響するか調べます。",
+  loadPreset: "条件を適用",
+  help: "モデルと操作",
+  scene: "ベクトルの合成と変位",
+  vectors: "回転ベクトル",
+  envelopeGuide: "包絡線の補助表示",
+  dragPhaseHint: "Z₂ をドラッグして φ₂ を調整",
+  dragPhaseLabel: "振動源 2 の初期位相 φ₂ を調整",
+  dragPhaseKeyHelp:
+    "矢印キーで 5° ずつ調整し、Home または End で ±180° に移動します。",
+  plane: "位相ベクトルの平面",
+  tracks: "変位の軌跡",
+  sum: "合成",
+  amplitude: "包絡線",
+  play: "再生",
+  pause: "一時停止",
+  reset: "開始位置に戻す",
+  rate: "再生速度",
+  timeline: "再生時刻",
+  momentsLabel: "観測点",
+  startMoment: "開始",
+  reinforce: "次の同位相",
+  cancel: "次の逆位相",
+  quadrature: "位相差 90°",
+  modes: "観測",
+  waves: "波形",
+  envelope: "包絡線",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  tasksTab: "探究",
+  carrierNote: "細線：振動 x(t)",
+  waveHint:
+    "表示時間の範囲はカーソルに追従します。グラフをドラッグするか時刻のスライダーで再生位置を変えます。",
+  envelopeHint:
+    "破線は合成ベクトルの長さ ±R、細い青線は符号付きの振動 x(t) を示します。",
+  variableHint:
+    "両方の振動源が動いています。周波数が近いとうなりがはっきり見えます。",
+  equalHint: "周波数が等しいと位相差が固定され、包絡線は一定です。",
+  singleHint: "少なくとも一方の振動源が停止しているので、うなりは起きません。",
+  helpBody: [
+    "同じ軸に沿う二つの独立した、減衰のない単振動を足し合わせます。振幅の単位は cm、周波数の単位は Hz です。振動源 1 は 0°、振動源 2 は設定した位相で始まります。",
+    "各回転ベクトルの水平成分がそれぞれの変位です。一方の終点にもう一方の始点を合わせると、合成ベクトルの水平成分が合成変位、その長さが瞬時の包絡線 R になります。",
+    "周波数が異なると隣り合う包絡線の山の間隔は 1/|f₂ − f₁| です。周波数が近いほどうなりが分かりやすく、振幅が異なる場合の最小振幅は |A₁ − A₂| となります。",
+    "位相ベクトルの平面で Z₂ をドラッグするか、フォーカスして矢印キーを押し、t = 0 の φ₂ を調整します。グラフのドラッグや時刻のスライダーで巻き戻せます。時刻ボタンで開始・同位相・逆位相・位相差 90° に移動します。",
+    "設定の変更やプリセットの適用で開始位置に戻り停止します。観測タブと補助表示を切り替えても再生は続きます。設定と再生時刻は保存され、開き直すと停止した状態で復元されます。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

@@ -13,6 +13,7 @@ const en = {
     otto: "Otto",
     stirling: "Stirling",
   } satisfies Record<CycleType, string>,
+  gasType: "Gas type",
   gasMonatomic: "Mono γ=5/3",
   gasDiatomic: "Di γ=7/5",
   hot: "Hot reservoir Tₕ",
@@ -135,6 +136,7 @@ const zh: typeof en = {
     otto: "奥托",
     stirling: "斯特林",
   },
+  gasType: "气体类型",
   gasMonatomic: "单原子 γ=5/3",
   gasDiatomic: "双原子 γ=7/5",
   hot: "高温热源 Tₕ",
@@ -227,4 +229,113 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "気体の状態変化と熱機関",
+  subtitle: "ループの面積が正味の仕事 · カルノー効率は Tₕ と T_c で決まる",
+  modelNote: "1 mol の理想気体 · 準静的な可逆サイクル",
+  settings: "熱機関の設定",
+  cycleLabel: "サイクル",
+  cycles: {
+    carnot: "カルノー",
+    otto: "オットー",
+    stirling: "スターリング",
+  } satisfies Record<CycleType, string>,
+  gasType: "気体の種類",
+  gasMonatomic: "単原子 γ=5/3",
+  gasDiatomic: "二原子 γ=7/5",
+  hot: "高温熱源 Tₕ",
+  cold: "低温熱源 T_c",
+  ratio: "等温膨張の体積比",
+  ratioVolume: "体積比 r",
+  stages: "サイクルの過程",
+  phasesByCycle: {
+    carnot: ["等温膨張", "断熱膨張", "等温圧縮", "断熱圧縮"],
+    otto: ["定積加熱", "断熱膨張", "定積冷却", "断熱圧縮"],
+    stirling: ["等温膨張", "定積冷却", "等温圧縮", "定積加熱"],
+  } satisfies Record<CycleType, readonly [string, string, string, string]>,
+  stageCodes: ["A → B", "B → C", "C → D", "D → A"] as const,
+  setup: "気体とピストン",
+  completed: "サイクル完了",
+  drag: "ピストンや P–V 曲線をドラッグ",
+  contact: {
+    hot: "高温熱源",
+    cold: "低温熱源",
+    insulated: "断熱",
+  },
+  piston: "ピストン",
+  expands: "気体が仕事をする",
+  compresses: "気体が仕事を受ける",
+  isochoricLock: "体積一定（W = 0）",
+  showMolecules: "熱運動",
+  showIsotherms: "等温線",
+  showFlows: "熱と仕事の矢印",
+  heatIn: "吸熱",
+  heatOut: "放熱",
+  volume: "体積 V",
+  pressure: "圧力 P",
+  temperature: "温度 T",
+  stageHeat: "過程の熱 Q",
+  stageWork: "過程の仕事 W",
+  internal: "過程の ΔU",
+  play: "サイクルを再生",
+  pause: "一時停止",
+  rewind: "開始位置に戻す",
+  slow: "半速",
+  progress: "サイクルの進み具合",
+  observe: "解析",
+  diagram: "P–V 線図",
+  tsTab: "T–S 線図",
+  energyTab: "エネルギーの流れ",
+  summary: "サイクル全体の値",
+  workSoFar: "ここまでの仕事",
+  netWork: "正味の仕事",
+  efficiency: "熱効率 η",
+  carnotLimit: "カルノー効率",
+  entropySpan: "最大 ΔS",
+  tsNote:
+    "カルノーサイクルは T–S 線図で長方形になり、その面積は正味の仕事です。",
+  sankeyTitle: "吸熱の内訳（Q_in → W_net + Q_out）",
+  ledgerStage: "過程",
+  ledgerTotal: "サイクル全体",
+  ledgerHint: "行をクリックすると、対応する過程のピストンを観察できます。",
+  incomplete: "一周すると熱効率が表示されます。",
+  closed: "一周後は ΔU = 0 です。ループの面積が正味の仕事を表します。",
+  reset: "リセット",
+  help: "モデルと操作",
+  footerHint: "ピストンヘッドをドラッグするか、過程をクリックして比べます。",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  exploreTab: "探究",
+  exploreHint: "プリセットで熱効率や T–S 線図、サイクルごとの違いを調べます。",
+  loadScenario: "条件を適用",
+  scenarios: {
+    highTemp: {
+      title: "Tₕ を 700 K に上げる（カルノー効率が上昇）",
+      detail:
+        "T_c = 300 K を固定して Tₕ を 600 K から 700 K に上げると、熱効率は 50.0% から 57.1% になります。",
+    },
+    wideExpansion: {
+      title: "膨張比を r = 3.0 に広げる",
+      detail:
+        "r を上げると P–V 線図の面積と正味の仕事が増えます。カルノー効率は 50.0% のままです。",
+    },
+    tsRectangle: {
+      title: "T–S 線図でカルノーサイクルの長方形を観察",
+      detail:
+        "T–S 線図では、水平な等温過程と垂直な断熱過程が長方形を作ります。",
+    },
+    ottoCompare: {
+      title: "オットーサイクルとカルノー効率を比較（二原子気体）",
+      detail:
+        "「エネルギーの流れ」で、二原子気体のオットーサイクルの熱効率を同じ Tₕ と T_c のカルノー効率と比べます。",
+    },
+  } satisfies Record<ExplorePreset["id"], { title: string; detail: string }>,
+  helpBody: [
+    "1 mol の理想気体が、可逆なカルノー、オットー、またはスターリングサイクルをたどります。カルノーサイクルでは A→B で等温膨張して吸熱、B→C で断熱膨張して温度低下、C→D で等温圧縮して放熱、D→A で断熱圧縮して温度上昇となります。",
+    "Q は気体が受け取る向き、W は気体が外部にする向きを正とします。過程の値は各過程の開始点から、サイクル全体の値は A から積算します。一周して A に戻ると、囲まれた面積は正味の仕事に等しくなります。",
+    "右側で P–V 線図、T–S 線図、エネルギーの流れを切り替えます。ピストンを現在の過程に沿って動かすか、進行スライダーや過程ボタンを使います。変化は準静的とし、再生は一周で止まります。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

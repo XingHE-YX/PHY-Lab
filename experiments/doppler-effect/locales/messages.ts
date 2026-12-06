@@ -201,4 +201,105 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "ドップラー効果",
+  subtitle: "同じ速さで音源と観測者を動かし、受信周波数を比較",
+  modelNote: "静止した空気 c = 340 m/s · 一次元の亜音速等速運動",
+  settings: "実験条件",
+  running: "再生中",
+  paused: "停止中",
+  mover: "動かす対象",
+  source: "音源",
+  observer: "観測者",
+  sourceMoves: "音源が移動",
+  observerMoves: "観測者が移動",
+  motion: "相対運動",
+  approach: "接近",
+  retreat: "遠ざかる",
+  rest: "静止",
+  speed: "移動時の速さ",
+  speedCompareOnly: "比較用",
+  frequency: "音源の周波数",
+  medium: "音速 c",
+  mach: "速度比 v/c",
+  behindWavelength: "後方の波長 λ₋",
+  freqRatio: "周波数比 fᵣ/fₛ",
+  restoreDefaults: "初期設定に戻す",
+  resetHint: "設定を変えると時刻が初期化され、再生が止まります。",
+  help: "モデルと操作",
+  waveView: "波面の断面",
+  wavefronts: "波面",
+  wavelengthGuide: "波長 λ₊",
+  vectors: "速度",
+  frame: "静止した空気 · 距離の単位は m",
+  drag: "移動する対象をドラッグして時刻を変える",
+  dragDisabled: "静止中（ドラッグ不可）",
+  moverControl: "移動する対象の再生位置",
+  moverKeys: "← / → で軌道に沿って位置を変えます。",
+  emitted: "送信 fₛ",
+  received: "受信 fᵣ",
+  shift: "周波数変化 Δf",
+  wavelength: "前方の波長 λ₊",
+  play: "再生",
+  pause: "一時停止",
+  reset: "開始位置に戻す",
+  rate: "再生速度",
+  timeline: "物理時刻",
+  slowScale: "1 倍速 = 20 ms/s",
+  first: "最初の到着",
+  next: "次の到着",
+  end: "終了",
+  observe: "観測",
+  arrivals: "波の到着",
+  comparison: "運動の比較",
+  emitRow: "送信",
+  receiveRow: "受信",
+  chartControl: "波の到着時刻を調整",
+  arrivalHint:
+    "目盛りは波の山です。グラフをドラッグして時刻を変えます。到着時に観測者が光ります。",
+  comparisonHint:
+    "条件をクリックすると運動が切り替わります。音源の周波数と移動時の速さは共通です。",
+  roleContrastLabel: "同じ速さで動かす対象を比較",
+  roleContrastRest: "双方が静止していると受信周波数は音源と一致します。",
+  switchRole: "動かす対象を切り替え",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  exploreTab: "探究",
+  exploreHint: "プリセットで音源と観測者を動かしたときの違いを調べます。",
+  loadScenario: "条件を適用",
+  scenarios: {
+    sourceApproach: {
+      title: "音源が接近（85 m/s）",
+      detail:
+        "音源の前方で波面が λ₊ = 0.637 m に詰まり、fᵣ は 533.33 Hz に上がります。",
+    },
+    observerApproach: {
+      title: "観測者が接近（85 m/s）",
+      detail:
+        "同じ 85 m/s でも波面の間隔は λ₊ = 0.850 m のままで、fᵣ は 500.00 Hz です。",
+    },
+    retreatContrast: {
+      title: "遠ざかる場合の周波数低下",
+      detail:
+        "85 m/s で音源が遠ざかる場合の 320.00 Hz と、観測者が遠ざかる場合の 300.00 Hz を比べます。",
+    },
+    halfMach: {
+      title: "音速の半分（v = c/2 = 170 m/s）",
+      detail:
+        "音源が接近すると λ₊ が半分になり、受信周波数は 2 倍の 800.00 Hz です。観測者を動かすと 600.00 Hz になります。",
+    },
+  } satisfies Record<ScenarioPreset["id"], { title: string; detail: string }>,
+  sourceHint: "音源を動かすと波面の間隔が変わります。",
+  observerHint:
+    "観測者を動かすと波面の間隔は一定のまま、波面と出会う頻度が変わります。",
+  restHint: "双方が静止していれば送信と受信の周波数は等しくなります。",
+  helpBody: [
+    "媒質の空気は静止し、音速は 340 m/s です。片方だけが音速未満の一定速度で動き、観測者は常に音源の右側にいます。式では右向きを正とする符号付きの速度を用います。",
+    "円は球面状に広がる波の山の断面です。各円の中心は波を出した位置にとどまり、半径は音速で広がります。波列がすでに存在する状態から始まるため、t = 0 より前に出た波も到着します。",
+    "同じ速さで音源と観測者をそれぞれ動かします。音源が動くと波面が詰まったり広がったりし、観測者が動く場合は同じ波面に出会う頻度が変わります。グラフの目盛りは計算で求めた到着の瞬間です。",
+    "物理時刻はミリ秒で表示し、1 倍速で実際の 1 秒につき 20 ms 進みます。対象のドラッグ・到着グラフ・時刻スライダーで運動の条件を維持したまま再生位置を変えられます。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

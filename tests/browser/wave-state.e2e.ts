@@ -210,6 +210,9 @@ test("leaving an active wave stops its clock and removes its toolbar", async ({
     page.getByRole("combobox", { name: "播放速率", exact: true }),
   ).toHaveCount(0);
   await page.getByRole("link", { name: /机械波实验台/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "机械波实验台", exact: true }),
+  ).toBeVisible();
   expect((await snapshot(page)).time).toBe(saved.time);
   await expect(
     page.getByRole("button", { name: "▷ 播放", exact: true }),

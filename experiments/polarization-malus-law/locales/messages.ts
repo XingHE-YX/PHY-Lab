@@ -205,4 +205,110 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "偏光とマリュスの法則",
+  subtitle: "透過光強度は検光子の角度に応じて cos²θ で変化",
+  modelNote: "理想的な直線偏光子 · 余分な透過損失なし",
+  settings: "検光子の設定",
+  modeTwo: "偏光子 2 枚",
+  modeThree: "偏光子 3 枚",
+  sourceLabel: "入射光",
+  sourcePolarized: "直線偏光 I₀",
+  sourceUnpolarized: "自然光",
+  angle: "検光子の角度 θ",
+  middleToggle: "中間偏光子 P₂ を挿入",
+  middleAngle: "中間偏光子の角度 θ₂",
+  compare: "軸の向きを比較",
+  cases: { 0: "平行", 45: "45°", 90: "直交" },
+  effects: {
+    0: "全透過",
+    45: "半透過",
+    90: "消光",
+  },
+  reset: "実験をリセット",
+  help: "モデルと操作",
+  footerHint: "偏光子の縁や曲線をドラッグするか、角度ボタンを使います。",
+  setup: "光学台",
+  faceView: "透過軸の正面図",
+  polarizer: "偏光子 P₁",
+  middlePolarizer: "中間偏光子 P₂",
+  analyzer: "検光子",
+  screen: "スクリーン",
+  fixedAxis: "固定軸 0°",
+  unpolarizedSource: "自然光",
+  showWave: "電場の波",
+  showGuides: "角度ガイド",
+  playWave: "波を再生",
+  pauseWave: "一時停止",
+  sweep: "自動回転",
+  stopSweep: "停止",
+  transmission: "透過 I/I₀",
+  transmissionNatural: "透過 I/I_in",
+  amplitude: "振幅 |E|/E₀",
+  absorbed: "吸収",
+  regimeLabel: "透過状態",
+  regimeFull: "全透過",
+  regimeHalf: "半透過",
+  regimeExtinction: "消光",
+  regimeParadox: "中間偏光子で透過",
+  regimePartial: "部分透過",
+  observe: "観測",
+  curve: "マリュスの法則の曲線",
+  vectorTab: "電場ベクトル",
+  actualCurve: "現在の曲線",
+  baselineCurve: "2 枚の基準",
+  recordSample: "点を記録",
+  clearSamples: "消去",
+  curveHint:
+    "曲線をドラッグして θ を変え、点を記録して cos²θ の関係を確かめます。",
+  vectorCaption:
+    "入射電場 E を検光子の軸に射影します。平行成分 E∥ は透過し、垂直成分 E⊥ は吸収されます。",
+  stageHeader: "段階",
+  axisHeader: "軸",
+  ampHeader: "|E|/E₀",
+  intHeader: "光強度",
+  stageP1: "P₁（偏光子）",
+  stageP2: "P₂（中間偏光子）",
+  stageP3: "P₃（検光子）",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  exploreTab: "探究",
+  reference: "I₀ は P₁ 通過後の直線偏光の光強度です。",
+  referenceUnpolarized:
+    "この理想モデルでは自然光は P₁ で半分になり、その後はマリュスの法則に従います。",
+  referenceThree: "各偏光子は入射電場を自身の透過軸に射影します。",
+  exploreHint:
+    "プリセットでマリュスの法則、ベクトルの射影、偏光子 3 枚のパラドックスを確かめます。",
+  loadScenario: "条件を適用",
+  scenarios: {
+    halfPower: {
+      title: "45° での半透過と振幅",
+      detail:
+        "θ = 45° では電場振幅は √2/2 ≈ 0.707 倍、光強度は (√2/2)² = 50% になります。",
+    },
+    extinction: {
+      title: "直交する偏光子（90° で消光）",
+      detail:
+        "P₁ と検光子を直交させると E∥ と透過光強度はともにゼロになります。",
+    },
+    threePolarizerParadox: {
+      title: "偏光子 3 枚のパラドックス（0° → 45° → 90°）",
+      detail:
+        "直交する偏光子の間に P₂ を 45° で挿入すると、電場の向きが変わり、光が 25% 透過します。",
+    },
+    unpolarizedCascade: {
+      title: "自然光の減衰（50% × 50%）",
+      detail:
+        "自然光の半分が P₁ を通り、45° の検光子を通ると I_in の 25% が残ります。",
+    },
+  } satisfies Record<ExplorePreset["id"], { title: string; detail: string }>,
+  helpBody: [
+    "固定した偏光子から、光強度 I₀ の鉛直方向の直線偏光が理想的な検光子に入ります。角度 θ は最初の偏光子の鉛直な透過軸から時計回りに測ります。",
+    "出射電場は検光子の軸に沿い、相対振幅は |cos θ| です。光強度は振幅の二乗に比例するため、相対光強度は cos² θ です。消光時はスクリーンが暗くなります。",
+    "0° と 90° の偏光子の間に 45° の P₂ を入れると、電場の射影方向が変わり、透過率が 25%（cos²45° · cos²45°）になります。",
+    "検光子や中間偏光子の縁、曲線、θ のスライダー、角度ボタンを使って調整します。180° 回すと透過軸は元の向きに戻ります。I₀ は最初の偏光子を通過した後の光強度です。この理想モデルでは自然光が最初の偏光子を通過すると強度が半分になります。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

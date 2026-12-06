@@ -167,4 +167,88 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "単スリット回折",
+  subtitle: "スリットを狭くすると中央の明線が広がる",
+  modelNote: "フラウンホーファー遠方回折 · コヒーレントな単色平面波",
+  settings: "光学条件",
+  slit: "スリット幅 a",
+  wavelength: "波長 λ",
+  distance: "スクリーンまでの距離 L",
+  narrow: "狭い",
+  wide: "広い",
+  setReference: "現在の幅を基準に設定",
+  referenceWidth: "基準のスリット幅",
+  firstMinLabel: "最初の暗線 x₁",
+  halfAngleLabel: "半角 θ₁",
+  slitRatioLabel: "幅と波長の比 a/λ",
+  reset: "実験をリセット",
+  help: "モデルと操作",
+  footerHint: "縞やグラフをドラッグするか、下部の位置スライダーを使います。",
+  screen: "スクリーンの回折縞",
+  guides: "最初の暗線を表示",
+  opticsDiagram: "光路図",
+  current: "現在",
+  reference: "基準",
+  stripeHint: "弱い縞を明るく表示（√I）",
+  position: "スクリーン上の位置 x",
+  axis: "中央",
+  firstDark: "最初の暗線",
+  firstSideMax: "最初の側極大",
+  currentIntensity: "現在の I/I₀",
+  referenceIntensity: "基準の I/I₀",
+  phaseLabel: "位相 β/π",
+  centralWidthShort: "中央の幅 W",
+  observe: "観測",
+  analysis: "相対光強度",
+  ordersTab: "暗線と側極大",
+  width: "中央の明線の幅",
+  ratio: "現在 / 基準",
+  widthNote: "両側の最初の暗線の間を測ります。",
+  ordersKind: "種類",
+  ordersPos: "x (mm)",
+  ordersBeta: "β/π",
+  ordersIntensity: "I/I₀",
+  darkOrder: (m: number) => `暗線 m = ${m}`,
+  sideMaxOrder: (m: number) => `側極大 ${m}`,
+  ordersHint: "行をクリックすると対応する暗線や側極大にプローブが移動します。",
+  lesson:
+    "波長と距離が同じなら、スリットを狭くするほど中央の明線が広がります。",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  exploreTab: "探究",
+  exploreHint:
+    "プリセットでスリット幅、波長、スクリーンまでの距離が縞にどう影響するか確認します。",
+  loadScenario: "条件を適用",
+  scenarios: {
+    narrowVsWide: {
+      title: "狭いスリットと広いスリット（幅は 4 倍）",
+      detail:
+        "基準の 160 μm に対して a = 40 μm にします。a を 1/4 にすると、中央の明線が 4.00 倍に広がります。",
+    },
+    redLight: {
+      title: "長い波長（赤色光 680 nm）",
+      detail:
+        "赤色光にすると、現在と基準の両方の縞が波長 λ に比例して広がります。",
+    },
+    farScreen: {
+      title: "スクリーンを遠ざける（L = 2.00 m）",
+      detail:
+        "スクリーンを 1.20 m から 2.00 m に遠ざけると、縞が距離に比例して広がります。幅の比は 2.00 倍のままです。",
+    },
+    firstSideLobe: {
+      title: "最初の側極大を調べる（4.72%）",
+      detail:
+        "「暗線と側極大」で β/π ≈ 1.43 に移動し、最初の側極大の光強度が I₀ の 4.72% であることを確かめます。",
+    },
+  } satisfies Record<ExplorePreset["id"], { title: string; detail: string }>,
+  helpBody: [
+    "コヒーレントな単色光を一様な単スリットに当て、遠方でのフラウンホーファー回折の光強度を表示します。正側の最初の暗線は x₁ = L tan(arcsin(λ/a)) で、中央の明線の幅は 2x₁ です。",
+    "二つの縞とグラフは同じ mm スケールとプローブを使います。縞やグラフをドラッグするか、位置スライダーや中央・最初の暗線・最初の側極大のボタンを使います。",
+    "基準と現在で異なるのはスリット幅だけです。波長と距離の変更は両方に適用されます。「狭い」「広い」を選ぶか、調整前の幅を基準に設定できます。",
+    "グラフは各パターンの中央の最大値で規格化した I/I₀ を表示します。縞の色は近似で、弱い縞を見やすくするため明るさを平方根で変換しています。中央の表示が同じ明るさでも、実際の光強度や全透過光量が同じとは限りません。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

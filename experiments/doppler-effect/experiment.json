@@ -4,22 +4,36 @@
   "apiVersion": 2,
   "apiRevision": 0,
   "stateVersion": 1,
-  "title": { "zh-CN": "多普勒效应", "en": "Doppler effect" },
+  "title": {
+    "zh-CN": "多普勒效应",
+    "en": "Doppler effect",
+    "ja": "ドップラー効果"
+  },
   "description": {
     "zh-CN": "切换声源或观察者运动，从波前间距和到达间隔读出接收频率。",
-    "en": "Move the source or the observer, and compare wavefront spacing, arrival intervals, and received frequency."
+    "en": "Move the source or the observer, and compare wavefront spacing, arrival intervals, and received frequency.",
+    "ja": "音源と観測者のどちらを動かすか切り替え、波面の間隔と受信周波数を比べます。"
   },
   "thumbnail": {
     "light": "assets/thumbnail-light.svg",
     "dark": "assets/thumbnail-dark.svg"
   },
-  "author": [{ "name": "XingHE-YX" }],
+  "author": [
+    {
+      "name": "XingHE-YX"
+    }
+  ],
   "catagory": {
     "id": "mechanics",
-    "title": { "zh-CN": "力学", "en": "Mechanics" }
+    "title": {
+      "zh-CN": "力学",
+      "en": "Mechanics",
+      "ja": "力学"
+    }
   },
   "tags": {
     "zh-CN": ["声波", "多普勒效应", "频率", "波前"],
-    "en": ["Sound waves", "Doppler effect", "Frequency", "Wavefronts"]
+    "en": ["Sound waves", "Doppler effect", "Frequency", "Wavefronts"],
+    "ja": ["音波", "ドップラー効果", "周波数", "波面"]
   }
 }

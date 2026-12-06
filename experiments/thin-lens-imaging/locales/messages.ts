@@ -185,4 +185,97 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "薄レンズによる結像",
+  subtitle: "物体が焦点を横切ると像はどう変わる？",
+  modelNote: "空気中の理想的な凸薄レンズ · 近軸近似",
+  settings: "光学条件",
+  zones: {
+    beyond2f: "u > 2f",
+    at2f: "u = 2f",
+    between: "f < u < 2f",
+    atFocus: "u = f",
+    insideFocus: "u < f",
+  } satisfies Record<Zone, string>,
+  focal: "焦点距離 f",
+  object: "物体距離 u",
+  objectHandle: "物体の位置",
+  objectKeys: "横方向にドラッグするか、矢印キーで物体距離を調整します。",
+  objectHeightLabel: "物体の高さ hₒ",
+  imageHeightLabel: "像の高さ hᵢ",
+  powerLabel: "屈折力 1/f",
+  ratioLabel: "距離比 u/f",
+  outside: "焦点の外側 · 2f",
+  inside: "焦点の内側",
+  atFocus: "焦点上",
+  reset: "実験をリセット",
+  help: "モデルと操作",
+  footerHint: "光軸上の物体をドラッグするか、v(u) の曲線を動かします。",
+  scene: "主光線",
+  extensions: "虚像への延長線",
+  guides: "2F と目盛り",
+  scaleNote: "縦方向は拡大表示 · 距離の単位は cm",
+  drag: "物体を光軸に沿ってドラッグします。",
+  parallel: "平行光線",
+  center: "中心を通る光線",
+  frontFocus: "手前の焦点を通る光線",
+  objectTag: "物体",
+  imageTag: "像",
+  imageDistance: "像距離 v",
+  magnification: "倍率 M",
+  imageHeight: "像高 hᵢ",
+  observe: "観測",
+  reading: "像の詳細",
+  compare: "3 条件を比較",
+  location: "結像位置",
+  oppositeSide: "レンズの反対側",
+  objectSide: "物体側",
+  real: "倒立実像",
+  virtual: "正立虚像",
+  afocal: "平行な出射光",
+  realHint: "出射光はレンズを挟んで物体と反対側で交わります。",
+  virtualHint: "出射光を逆向きに延長すると物体側で交わります。",
+  afocalHint:
+    "出射光は互いに平行です。有限の位置には像を結ばず、有限の倍率も定まりません。",
+  offscreen: "像は画面の外にあります。数値は像の位置を示します。",
+  limitedRay: "手前の焦点を通る光線は、表示したレンズの開口に入りません。",
+  curveHint: "v(u) の双曲線をドラッグして物体距離 u を変えます。",
+  comparisonHint:
+    "行をクリックすると条件を切り替えます。焦点距離 f は共通です。",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  exploreTab: "探究",
+  exploreHint: "代表的な光学条件を選び、実像と虚像を比べます。",
+  loadScenario: "条件を適用",
+  exploreScenarios: {
+    camera: {
+      title: "カメラ（u > 2f、縮小実像）",
+      detail:
+        "u = 48 cm（3f）では v = +24 cm に M = −0.50 倍の倒立実像ができます。",
+    },
+    equal: {
+      title: "等倍の実像（u = 2f）",
+      detail:
+        "u = 32 cm（2f）では v = +32 cm の対称位置に M = −1.00 倍の倒立実像ができます。",
+    },
+    projector: {
+      title: "プロジェクター（f < u < 2f、拡大実像）",
+      detail:
+        "u = 24 cm（1.5f）では v = +48 cm に M = −2.00 倍の倒立実像ができます。",
+    },
+    magnifier: {
+      title: "虫眼鏡（u < f、正立虚像）",
+      detail:
+        "焦点の内側の u = 10 cm では出射光が広がり、その延長線が v = −26.67 cm で正立虚像を結びます。",
+    },
+  } satisfies Record<ExplorePreset["id"], { title: string; detail: string }>,
+  helpBody: [
+    "空気中の理想的な凸薄レンズを扱います。光は左から右へ進み、レンズは x = 0 にあります。物体距離は正とし、像距離が正ならレンズの反対側、負なら物体側に像ができます。倍率が負なら倒立像です。",
+    "光軸に平行な入射光は奥の焦点を通り、レンズの中心を通る光は直進します。手前の焦点を通る入射光は光軸に平行に出射します。物体が焦点の内側にある場合は、入射光の逆向きの延長線が手前の焦点を通ります。光がレンズに届かないか、描画した開口を外れる場合はこの光線を省きます。",
+    "u = f では物体の先端から出た光線が互いに平行に進みます。光軸と平行とは限らず、有限の位置に像を結びません。",
+    "光軸上の物体や v(u) の曲線をドラッグするか、読み取り欄の下の位置ボタンを使います。図の表示範囲は固定で、縦方向は拡大しています。収差や光の伝播時間は扱いません。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

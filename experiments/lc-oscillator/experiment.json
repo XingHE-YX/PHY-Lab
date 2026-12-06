@@ -34,5 +34,9 @@
     "zh-CN": ["电磁学", "LC 回路", "振荡", "能量"],
     "en": ["Electromagnetism", "LC circuit", "Oscillations", "Energy"],
     "ja": ["電磁気学", "LC 回路", "振動", "エネルギー"]
+  },
+  "thumbnail": {
+    "light": "assets/thumbnail-light.svg",
+    "dark": "assets/thumbnail-dark.svg"
   }
 }

@@ -543,7 +543,7 @@ export class GasEngineExperiment extends LitElement {
                 `,
               )}
             </div>
-            <div class="segmented two" role="group" aria-label="Gas type">
+            <div class="segmented two" role="group" aria-label=${t.gasType}>
               <button
                 type="button"
                 class="seg-btn"

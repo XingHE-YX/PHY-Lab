@@ -162,4 +162,91 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "単振り子",
+  subtitle: "小角近似はどの角度からずれる？",
+  modelNote: "摩擦なし · 剛体の棒 · エネルギー保存",
+  parameters: "初期条件",
+  playingStatus: "再生中",
+  pausedStatus: "停止中",
+  angle: "初期角度 θ₀",
+  length: "長さ L",
+  gravity: "重力加速度 g",
+  approximate: "小角近似 T₀",
+  actual: "非線形周期 T",
+  increase: "T₀ からの増加率",
+  totalEnergy: "エネルギー E/m",
+  resetHint: "設定を変えると両モデルが初期位置に戻って停止します。",
+  small: "小振幅 · 10°",
+  large: "大振幅 · 120°",
+  extreme: "最上点付近 · 165°",
+  lunar: "月の重力 · 1.62 m/s²",
+  taskSmall:
+    "10° では非線形周期は T₀ より 0.19% 長いだけで、二つの振り子はほぼ同じ動きをします。",
+  taskLarge:
+    "120° では周期が 37.3% 長くなり、小角モデルが T₀ で戻る時点で大きな遅れが生じます。",
+  taskExtreme:
+    "不安定な 180° の最上点付近では接線方向の重力が小さく、振り子はゆっくり動き始めます。",
+  taskLunar:
+    "g を 1.62 m/s² まで下げると T₀ と T は同じ倍率で長くなり、T/T₀ は変わりません。",
+  tasksHint:
+    "プリセットで非線形の遅れ、エネルギーの変換、重力の影響を比べます。",
+  loadPreset: "条件を適用",
+  scene: "振り子の運動",
+  comparison: "小角近似の振り子",
+  velocityArrow: "速度 v",
+  accelerationArrow: "接線加速度 aₜ",
+  dragHint: "おもりをドラッグして θ₀ を設定",
+  bobControl: "おもりの初期角度",
+  sceneKeyboard:
+    "← / → で初期角度を変え、Home で 0°、End で 170° に移動します。",
+  tangential: "接線加速度",
+  signedSpeed: "接線速度",
+  currentAngle: "非線形モデルの角度",
+  linearAngle: "小角モデルの角度",
+  phaseLag: "角度差",
+  play: "再生",
+  pause: "一時停止",
+  reset: "初期位置に戻す",
+  rate: "再生速度",
+  timeline: "再生時刻",
+  momentsLabel: "観測点",
+  bottom: "最下点を通過",
+  opposite: "反対側の最大角",
+  full: "非線形モデルが戻る",
+  linearReturn: "T₀ で戻る",
+  observation: "観測",
+  period: "周期",
+  motion: "角度",
+  energy: "エネルギー",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  tasksTab: "探究",
+  nonlinear: "非線形",
+  linear: "小角近似",
+  kinetic: "運動",
+  potential: "位置",
+  total: "合計",
+  periodDragHint: "グラフのクリックまたはドラッグで |θ₀| を変えます。",
+  chartDragHint:
+    "グラフをドラッグするか、時刻のスライダーで再生位置を変えます。",
+  atRest:
+    "0° では静止します。表示された T₀ は振幅がゼロに近づくときの極限値です。",
+  periodHint:
+    "初期角度の絶対値が大きいほど周期は長くなります。L と g は両方の周期を同じ倍率で変えます。",
+  motionHint:
+    "二つの振り子は同時に動き始めます。破線のおもりは小角近似に従います。",
+  energyHint:
+    "単位質量当たりの運動エネルギーと位置エネルギーは互いに変換され、合計は一定です。",
+  help: "モデルと操作",
+  helpBody: [
+    "一様な重力の中、質点が質量のない剛体の棒につながっています。摩擦と空気抵抗は無視します。両モデルとも同じ角度から初速ゼロで放し、水平より上でも円弧に沿って運動します。",
+    "角度は鉛直下向きから測り、右側が正です。緑は接線方向の速度、赤は接線方向の加速度を示します。赤の矢印には向心加速度を含めません。",
+    "実線のおもりは sin θ を使う非線形モデルに従います。破線のおもりは θ をラジアンで表し、sin θ を θ と近似します。両モデルは同じ時刻で表示され、大きな角度ほど差が目立ちます。",
+    "10° と 120° または 165° を比べます。T/T₀ は振幅だけで決まり、K は k = sin(|θ₀|/2) とした第一種完全楕円積分です。操作範囲外にある不安定なつり合いの 180° に近づくほど周期は長くなります。",
+    "実線のおもりや T/T₀ の曲線をドラッグして角度を変えます。おもりにフォーカスすると ← / → で調整でき、Shift で 10° 刻み、Home で 0°、End で 170° に移動できます。角度・エネルギーのグラフや時刻のスライダーで再生位置を変えます。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

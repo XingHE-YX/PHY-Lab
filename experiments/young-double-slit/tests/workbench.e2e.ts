@@ -3,7 +3,10 @@ import type { ExperimentPage } from "../../../src/pages/experiment-page";
 import type { YoungExperiment } from "../experiment";
 import type { Snapshot } from "../model/snapshot";
 import { at, derived, defaults, fringePosition } from "../model/physics";
-import { settingsPage } from "../../../tests/browser/helpers/settings";
+import {
+  settingsPage,
+  setWorkbenchLocale,
+} from "../../../tests/browser/helpers/settings";
 
 const key = "phy-lab:experiment:young-double-slit:state:1";
 async function open(page: Page) {
@@ -273,11 +276,8 @@ test("Young: desktop controls and graphs fit both viewports, languages and theme
         await page
           .getByRole("button", { name: /^(切换明暗|Toggle theme)$/ })
           .click();
-      for (const locale of ["zh-CN", "en"]) {
-        if ((await page.locator("html").getAttribute("lang")) !== locale)
-          await page
-            .getByRole("button", { name: /^(切换语言|Switch language)$/ })
-            .click();
+      for (const locale of ["zh-CN", "en"] as const) {
+        await setWorkbenchLocale(page, locale);
         for (const view of [0, 1]) {
           await page
             .locator(".observation-tabs")

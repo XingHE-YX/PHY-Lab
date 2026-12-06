@@ -186,5 +186,105 @@ const en: Texts = {
   sourceTitle: "Physics reference: MIT · Interference and diffraction",
   sourceNote: "Model and graphics independently implemented for this project.",
 };
+const ja: typeof en = {
+  title: "ヤングの二重スリット干渉",
+  subtitle: "光路差から干渉縞へ",
+  parameters: "光学パラメータ",
+  wavelength: "波長 λ",
+  separation: "スリット間隔 d",
+  distance: "スクリーンまでの距離 L",
+  spacing: "縞間隔 Δy ≈",
+  period: "光の周期 T",
+  scene: "スリットと観測スクリーン",
+  coherent: "同位相 · 等振幅 · 単色光",
+  source: "入射光",
+  screen: "スクリーン",
+  paths: "光路",
+  wavefronts: "模式的な波面",
+  orders: "明線の次数",
+  layers: "補助表示",
+  help: "モデルの説明",
+  helpTitle: "二重スリット干渉のモデルと操作",
+  reset: "設定をリセット",
+  parameterHint:
+    "設定を変更すると P はその場に残り、再生が停止して位相が初期化されます。",
+  sceneHint:
+    "スリットや波面の間隔を誇張して表示しています。光路は実際の縮尺と異なります。",
+  colorHint: "色は模式的で、明るさは周期平均の光強度を表します。",
+  probe: "スクリーン上の観測点 P",
+  probeChart: "光強度グラフの観測点",
+  probeHint:
+    "P をドラッグするか ↑ ↓ で移動します。Shift で大きく移動し、Home で中央に戻ります。",
+  delta: "光路差 Δ",
+  phase: "位相差 Δφ",
+  intensity: "相対光強度",
+  probePosition: "観測点の位置 y",
+  previousBright: "一つ前の明線",
+  center: "中央の明線",
+  nextBright: "次の明線",
+  firstDark: "最初の暗線",
+  noFringe: "スクリーンの表示範囲外",
+  play: "再生",
+  pause: "一時停止",
+  playing: "再生中",
+  paused: "停止中",
+  rewind: "位相を初期化",
+  speed: "再生速度",
+  clock: "位相の再生 t/T",
+  slow: "位相のスロー再生",
+  cyclesPerSecond: "周期/秒",
+  flight: "実際の伝播時間 L/c",
+  intensityStable: "定常的な干渉縞の明暗は、位相とともに変動しません。",
+  observation: "観測",
+  intensityTab: "光強度",
+  phaseTab: "位相",
+  support: "解説と探究",
+  formula: "式",
+  tasks: "探究",
+  positionAxis: "スクリーン上の位置 y / mm",
+  intensityAxis: "I / Iₘₐₓ",
+  fieldAxis: "E / (2E₀)",
+  phaseChart: "P での電場と位相ベクトルの合成",
+  intensityChart: "観測スクリーン上の光強度分布",
+  intensityHint:
+    "光強度は周期平均です。グラフや干渉縞をクリックすると P が移動します。",
+  phaseHint:
+    "電場はすべて 2E₀ で規格化しています。瞬時の電場がゼロでも、暗線とは限りません。",
+  constructive: "強め合い · 明線",
+  destructive: "弱め合い · 暗線",
+  intermediate: "中間の干渉",
+  order: "光路差の波長比 Δ/λ",
+  formulaHint: "Δφ は S₁ に対する S₂ の伝播位相の遅れです。",
+  normalized: "E₀ は各スリットから P に届く電場の振幅です。Iₘₐₓ = 4I₁ です。",
+  taskWavelength: "赤い光の縞間隔は広い？",
+  taskWavelengthHint:
+    "d と L を固定し、波長だけを 550 nm から 650 nm に変えます。基準と縞間隔を比べます。",
+  taskSeparation: "スリット間隔を 2 倍にする",
+  taskSeparationHint:
+    "d だけを 0.25 mm から 0.50 mm に変え、明線の間隔が狭くなる様子を観察します。",
+  taskDistance: "スクリーンを遠ざける",
+  taskDistanceHint:
+    "L だけを 1.50 m から 3.00 m に変え、同じ次数の明線を追います。",
+  load: "条件を適用",
+  reference: "基準",
+  comparison: "縞間隔の比 Δy / Δy₀",
+  clearReference: "比較を解除",
+  helpAssumptions:
+    "真空中の二つの理想的な細いスリットに、同位相・等振幅で偏光方向のそろった単色光を当てます。スリット幅による単スリット回折の包絡線と、光路長によるわずかな振幅差は省略します。",
+  helpGeometry:
+    "スリットは y 軸上にあり、S₁ は +d/2、S₂ は −d/2、スクリーンは x=L にあります。光路差 Δ=r₂−r₁ は幾何学的な距離から求め、y が正なら Δ も正です。図ではスリットと波面を誇張しています。",
+  helpIntensity:
+    "一方のスリットだけが作る P での光強度を I₁ とすると、干渉後の周期平均は I=4I₁ cos²(Δφ/2) です。中央の最大値は Iₘₐₓ=4I₁ で、暗線の光強度はゼロです。",
+  helpScale:
+    "L≫d かつ |y|≪L では Δ≈dy/L、Δy≈λL/d です。操作範囲はこの近軸条件に収まりますが、縞・グラフ・位置ボタンは幾何学的な光路差を使います。縞間隔の表示は近似値です。スクリーンの範囲は −12〜+12 mm です。",
+  helpTime:
+    "立ち上がりの過渡現象を省き、定常的な縞を表示します。波面は伝播を示す模式図です。P の位相ベクトルと電場グラフは、S₁ から到達した電場を基準とする t/T を共有します。1 倍速では毎秒 0.4 周期を表示します。実際の光の周期はフェムト秒、スクリーンへの伝播時間はナノ秒の桁です。",
+  helpControls:
+    "スクリーンで P をドラッグするか光強度グラフをクリックします。矢印キーで 0.05 mm、Shift を押しながらで 0.5 mm 移動します。Home で中央、End で正側の端へ移動します。4 周期分を再生でき、パラメータ変更時には一時停止して位相を初期化します。補助表示・言語・テーマを変えても状態は保たれます。離席や画面移動で停止し、戻ると位相を復元して停止した状態になります。",
+  sourceTitle: "物理の参考資料：MIT「干渉と回折」",
+  sourceNote: "モデルと図はこのプロジェクトで独自に実装しました。",
+};
+
 export type { Texts };
-export const texts = (locale: string): Texts => (locale === "zh-CN" ? zh : en);
+export const texts = (locale: string): Texts =>
+  locale === "ja" ? ja : locale === "zh-CN" ? zh : en;

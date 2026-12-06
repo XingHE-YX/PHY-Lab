@@ -225,4 +225,117 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "光電効果",
+  subtitle: "周波数が Kₘₐₓ を決め、光の強さが光電流を変える",
+  modelNote: "アインシュタインの光電方程式 · 理想的な逆電圧",
+  settings: "実験条件",
+  metalLabel: "陰極の金属",
+  metals: {
+    cesium: "セシウム",
+    sodium: "ナトリウム",
+    calcium: "カルシウム",
+    zinc: "亜鉛",
+  } satisfies Record<MetalId, string>,
+  frequency: "光の周波数 f",
+  intensity: "相対光強度",
+  reverse: "逆電圧 Uᵣ",
+  cutoff: "f₀ =",
+  workFunction: "φ =",
+  presets: "限界周波数と阻止電圧",
+  belowPreset: "f₀ 未満",
+  thresholdPreset: "限界周波数",
+  stoppingPreset: "阻止電圧に設定",
+  reset: "実験をリセット",
+  help: "モデルと操作",
+  footerHint: "金属を変えるか、グラフをドラッグして光電方程式を確かめます。",
+  apparatus: "光電管",
+  cathode: "光電陰極",
+  collector: "集電極",
+  source: "光源",
+  uv: "紫外線（紫で表示）",
+  wavelength: "波長 λ",
+  current: "光電流 I",
+  photon: "光子のエネルギー hf",
+  kinetic: "最大運動エネルギー Kₘₐₓ",
+  stopping: "阻止電圧 Uₛ",
+  showParticles: "光子と電子の流れ",
+  showTracks: "軌跡",
+  playAnim: "アニメーションを再生",
+  pauseAnim: "一時停止",
+  views: "観測グラフ",
+  currentView: "I–U 曲線",
+  energyView: "Kₘₐₓ–f 曲線",
+  wellView: "エネルギー準位",
+  currentTrace: "現在の曲線",
+  referenceTrace: "基準",
+  pin: "現在の曲線を基準に保存",
+  logSample: "点を記録",
+  clearSamples: "消去",
+  slopeFit: "傾きから求めた h",
+  currentNote:
+    "周波数が一定なら、光電流は光強度に比例します。阻止電圧は周波数で決まります。",
+  energyNote:
+    "どの金属も傾きは h です。限界周波数 f₀ は仕事関数 φ に応じて変化します。",
+  wellNote:
+    "電子が金属から飛び出すには、光子 1 個が少なくとも φ のエネルギーを与える必要があります。余りが Kₘₐₓ になります。",
+  wellPhoton: "光子 hf",
+  wellWork: "仕事関数 φ",
+  wellKinetic: "余剰分 Kₘₐₓ",
+  wellBarrier: "障壁 eUᵣ",
+  wellTableMetal: "金属",
+  wellTableCutoff: "f₀ (THz)",
+  wellTableWork: "φ (eV)",
+  wellTableHint: "行をクリックすると光電陰極の金属が変わります。",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  exploreTab: "探究",
+  exploreHint:
+    "プリセットで限界周波数、光強度と光電流の関係、金属ごとの仕事関数を確かめます。",
+  loadScenario: "条件を適用",
+  scenarios: {
+    belowCutoff: {
+      title: "限界周波数未満で強く照らす（光電流ゼロ）",
+      detail:
+        "光強度を 100% にして f = 500 THz < 550 THz にします。最大の光強度でも電子は放出されません。",
+    },
+    doubleIntensity: {
+      title: "光強度を 2 倍にしても阻止電圧は一定",
+      detail:
+        "800 THz で光強度 100% と 50% を比べます。光電流は 2 倍になり、Uₛ は 1.034 V のままです。",
+    },
+    compareZinc: {
+      title: "亜鉛に切り替える（紫外域の限界周波数、傾きは h）",
+      detail:
+        "亜鉛では短波長の紫外光が必要です（f₀ = 880 THz）。グラフの切片が変わっても、傾き h は共通です。",
+    },
+    stoppingWell: {
+      title: "阻止電圧でのエネルギー準位",
+      detail:
+        "eUᵣ = Kₘₐₓ でのエネルギー図を観察します。電子は金属を出ますが、集電極の手前で引き返します。",
+    },
+  } satisfies Record<ExplorePreset["id"], { title: string; detail: string }>,
+  status: {
+    dark: "消灯",
+    below: "限界周波数未満",
+    threshold: "限界周波数",
+    stopped: "光電流が停止",
+    collected: "光電流が流れる",
+  },
+  sceneHint: {
+    dark: "光強度を上げて陰極を照らします。",
+    below: "光子 1 個のエネルギーが、電子を放出するには足りません。",
+    threshold: "限界周波数では余剰エネルギーと集電される電流はゼロです。",
+    stopped: "電子は陰極を離れますが、集電極の手前で引き返します。",
+    collected: "実線の軌跡は集電極に届き、破線の軌跡は途中で引き返します。",
+  },
+  helpBody: [
+    "単色光で選択した金属の光電陰極を照らします。初期設定のナトリウムの限界周波数は 550 THz です。集電極の電位は陰極以下で、逆電圧がゼロの場合は放出された電子をすべて集めます。",
+    "限界周波数を超えると光子当たりの電子放出率を一定とし、電場方向の初期運動エネルギーが Kₘₐₓ まで一様に分布する近似を使います。その結果、光電流の曲線は単純な直線になります。軌跡と粒子は模式的で、計器には計算した値を表示します。",
+    "相対光強度は単位面積・単位時間当たりのエネルギーを表します。周波数を固定すると、光電流は光強度に比例します。光強度を固定したまま周波数を上げると、毎秒の光子数は減りますが、最も速い電子の運動エネルギーと阻止電圧は増加します。",
+    "陰極の金属を変え、Kₘₐₓ–f 線図で傾き h が共通であることを確かめます。基準曲線を保存し、点を記録して h を求めたり、エネルギー準位を観察したりできます。各グラフを横にドラッグするか、スライダーやキーボードで操作します。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

@@ -6,23 +6,34 @@
   "stateVersion": 1,
   "title": {
     "zh-CN": "偏振与马吕斯定律",
-    "en": "Polarization and Malus’s law"
+    "en": "Polarization and Malus’s law",
+    "ja": "偏光とマリュスの法則"
   },
   "description": {
     "zh-CN": "旋转检偏器，对照屏上透射亮度、相对光强和马吕斯定律曲线。",
-    "en": "Rotate the analyzer and compare transmitted brightness with the intensity predicted by Malus’s law."
+    "en": "Rotate the analyzer and compare transmitted brightness with the intensity predicted by Malus’s law.",
+    "ja": "検光子を回し、偏光軸の角度と透過光強度の関係を調べます。"
   },
-  "author": [{ "name": "XingHE-YX" }],
+  "author": [
+    {
+      "name": "XingHE-YX"
+    }
+  ],
   "thumbnail": {
     "light": "assets/thumbnail-light.svg",
     "dark": "assets/thumbnail-dark.svg"
   },
   "catagory": {
     "id": "optics",
-    "title": { "zh-CN": "光学", "en": "Optics" }
+    "title": {
+      "zh-CN": "光学",
+      "en": "Optics",
+      "ja": "光学"
+    }
   },
   "tags": {
     "zh-CN": ["偏振", "马吕斯定律", "光强"],
-    "en": ["Polarization", "Malus’s law", "Intensity"]
+    "en": ["Polarization", "Malus’s law", "Intensity"],
+    "ja": ["偏光", "マリュスの法則", "光強度"]
   }
 }

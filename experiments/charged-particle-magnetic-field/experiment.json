@@ -5,19 +5,32 @@
   "stateVersion": 1,
   "title": {
     "zh-CN": "带电粒子在磁场中的运动",
-    "en": "Charged particle in a magnetic field"
+    "en": "Charged particle in a magnetic field",
+    "ja": "磁場中の荷電粒子"
   },
   "description": {
     "zh-CN": "拖出初速度并发射，观察洛伦兹力如何弯折轨迹而不改变动能。",
-    "en": "Set a launch vector and see how the Lorentz force bends a trajectory without changing kinetic energy."
+    "en": "Set a launch vector and see how the Lorentz force bends a trajectory without changing kinetic energy.",
+    "ja": "初速度の向きと大きさを設定し、ローレンツ力が運動エネルギーを変えずに軌道を曲げる様子を観察します。"
   },
-  "author": { "name": "XingHE-YX" },
+  "author": {
+    "name": "XingHE-YX"
+  },
   "catagory": {
     "id": "electromagnetism",
-    "title": { "zh-CN": "电磁学", "en": "Electromagnetism" }
+    "title": {
+      "zh-CN": "电磁学",
+      "en": "Electromagnetism",
+      "ja": "電磁気学"
+    }
   },
   "tags": {
     "zh-CN": ["电磁学", "洛伦兹力", "圆周运动"],
-    "en": ["Electromagnetism", "Lorentz force", "Circular motion"]
+    "en": ["Electromagnetism", "Lorentz force", "Circular motion"],
+    "ja": ["電磁気学", "ローレンツ力", "円運動"]
+  },
+  "thumbnail": {
+    "light": "assets/thumbnail-light.svg",
+    "dark": "assets/thumbnail-dark.svg"
   }
 }

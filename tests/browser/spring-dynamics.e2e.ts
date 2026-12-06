@@ -1,3 +1,4 @@
+import { setWorkbenchLocale } from "./helpers/settings";
 import { test, expect, type Page } from "@playwright/test";
 import type { ExperimentPage } from "../../src/pages/experiment-page";
 import type { Snapshot } from "../../experiments/spring-oscillator/experiment";
@@ -209,11 +210,8 @@ test("core controls and charts fit desktop viewports in both languages and theme
         await page
           .getByRole("button", { name: /^(切换明暗|Toggle theme)$/ })
           .click();
-      for (const locale of ["zh-CN", "en"]) {
-        if ((await page.locator("html").getAttribute("lang")) !== locale)
-          await page
-            .getByRole("button", { name: /^(切换语言|Switch language)$/ })
-            .click();
+      for (const locale of ["zh-CN", "en"] as const) {
+        await setWorkbenchLocale(page, locale);
         for (const model of [0, 1, 2]) {
           await page
             .locator(".model-switch")

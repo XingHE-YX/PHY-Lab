@@ -165,15 +165,42 @@ const paths = chains
 const driveX = cx + 0.62 * half;
 const driveY = cy + 0.32 * half;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
-  <path fill="#f3f4f6" d="M0 0h600v320H0z"/>
-  <path d="M${cx - half} ${cy}H${cx + half}M${cx} ${cy - half}V${cy + half}" stroke="#a3a8b1" stroke-dasharray="5 6"/>
-  <path d="${paths}" fill="none" stroke="#245edb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="${cx - half}" y="${cy - half}" width="${half * 2}" height="${half * 2}" rx="2" fill="none" stroke="#353a45" stroke-width="3"/>
-  <rect x="${cx - 9}" y="${cy - 9}" width="18" height="18" rx="1.5" fill="#f3f4f6" stroke="#353a45" stroke-width="2.5"/>
-  <circle cx="${cx}" cy="${cy}" r="2.5" fill="#353a45"/>
-  <path d="M${driveX.toFixed(1)} ${(driveY - 6).toFixed(1)}l5.2 6-5.2 6-5.2-6z" fill="#245edb"/>
+const palettes = {
+  light: {
+    background: "#f3f4f6",
+    guide: "#a3a8b1",
+    foreground: "#353a45",
+    accent: "#245edb",
+  },
+  dark: {
+    background: "#1e2127",
+    guide: "#5a6373",
+    foreground: "#cfd5df",
+    accent: "#7ca4ff",
+  },
+};
+
+const svg = ({
+  background,
+  guide,
+  foreground,
+  accent,
+}: (typeof palettes)[keyof typeof palettes]) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
+  <path fill="${background}" d="M0 0h600v320H0z"/>
+  <path d="M${cx - half} ${cy}H${cx + half}M${cx} ${cy - half}V${cy + half}" stroke="${guide}" stroke-dasharray="5 6"/>
+  <path d="${paths}" fill="none" stroke="${accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="${cx - half}" y="${cy - half}" width="${half * 2}" height="${half * 2}" rx="2" fill="none" stroke="${foreground}" stroke-width="3"/>
+  <rect x="${cx - 9}" y="${cy - 9}" width="18" height="18" rx="1.5" fill="${background}" stroke="${foreground}" stroke-width="2.5"/>
+  <circle cx="${cx}" cy="${cy}" r="2.5" fill="${foreground}"/>
+  <path d="M${driveX.toFixed(1)} ${(driveY - 6).toFixed(1)}l5.2 6-5.2 6-5.2-6z" fill="${accent}"/>
 </svg>
 `;
 
-await writeFile(new URL("../assets/thumbnail.svg", import.meta.url), svg);
+await Promise.all(
+  Object.entries(palettes).map(([theme, palette]) =>
+    writeFile(
+      new URL(`../assets/thumbnail-${theme}.svg`, import.meta.url),
+      svg(palette),
+    ),
+  ),
+);

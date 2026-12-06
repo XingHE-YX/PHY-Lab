@@ -183,4 +183,95 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "衝突と運動量保存",
+  subtitle: "二つの台車が衝突するとき、何が保存される？",
+  modelNote: "摩擦のない一次元軌道 · 外力の合計はゼロ",
+  parameters: "実験条件",
+  running: "再生中",
+  paused: "停止中",
+  mode: "衝突の種類",
+  elastic: "弾性衝突",
+  inelastic: "完全非弾性衝突",
+  cartLeft: "台車 A",
+  cartRight: "台車 B",
+  leftMass: "質量 mₐ",
+  rightMass: "質量 mᵦ",
+  leftVelocity: "初速度 uₐ",
+  rightVelocity: "初速度 uᵦ",
+  dragLeft: "台車 A の初速度",
+  dragRight: "台車 B の初速度",
+  dragKeys: "← / → で速度を調整します。",
+  restoreDefaults: "初期設定に戻す",
+  help: "モデルと操作",
+  scene: "一次元の軌道",
+  vectors: "速度の矢印",
+  centerOfMass: "重心",
+  before: "衝突前",
+  initial: "初期",
+  after: "衝突後",
+  noContact: "接触なし",
+  coupled: "一体で運動",
+  groundFrame: "画面は台車の中点に追従 · 数値は地面基準",
+  dragHint: "開始位置で矢印をドラッグして速度を設定",
+  dragLocked: "矢印を動かすには開始位置に戻します",
+  momentum: "運動量",
+  kinetic: "運動エネルギー",
+  totalP: "全運動量 p",
+  totalK: "全運動エネルギー K",
+  transfer: "変換された運動エネルギー",
+  total: "合計",
+  compare: "衝突前後",
+  observe: "観測",
+  play: "再生",
+  pause: "一時停止",
+  reset: "開始位置に戻す",
+  rate: "再生速度",
+  timeline: "再生時刻",
+  beforeContact: "接触前",
+  afterContact: "接触後",
+  end: "終了",
+  chartHint: "グラフをクリックまたはドラッグして再生位置を変えます。",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  exploreTab: "探究",
+  exploreHint:
+    "プリセットで運動量が保存されることと、運動エネルギーが変換されることを調べます。",
+  loadScenario: "条件を適用",
+  scenarios: {
+    headOn: {
+      title: "正面からの弾性衝突",
+      detail:
+        "台車 A（1.5 kg、+2.5 m/s）と B（1.0 kg、−1.0 m/s）は跳ね返ります。全運動量（2.75 kg·m/s）と全運動エネルギー（5.19 J）は変わりません。",
+    },
+    stickyHeadOn: {
+      title: "くっつく完全非弾性衝突",
+      detail:
+        "同じ初期条件で、台車はくっついて v_cm = 1.10 m/s で動きます。全運動量は 2.75 kg·m/s のままで、3.68 J の運動エネルギーが内部エネルギーに変わります。",
+    },
+    exchange: {
+      title: "同じ質量の台車が速度を交換",
+      detail:
+        "mₐ = mᵦ = 1.0 kg で B が静止していると、弾性衝突後に A は停止し、B は +2.50 m/s で動きます。",
+    },
+    tandem: {
+      title: "同じ速度で接触なし",
+      detail:
+        "uₐ ≤ uᵦ（この例ではどちらも +1.50 m/s）だと距離が縮まらず、衝突は起きません。",
+    },
+  } satisfies Record<ScenarioPreset["id"], { title: string; detail: string }>,
+  elasticHint: "台車は離れ、全運動量と全運動エネルギーが保存されます。",
+  inelasticHint:
+    "台車はくっつきます。全運動量が保存され、運動エネルギーの一部は内部エネルギーに変わります。",
+  noContactHint: "A は B に追いつかないため、衝突後の値は表示されません。",
+  resetHint: "設定は開始位置から適用されます。右向きが正です。",
+  helpBody: [
+    "幅のある二つの台車が摩擦のない直線軌道を動きます。水平方向の外力の合計はゼロです。接触は瞬間的で、位置は連続ですが速度は不連続に変わります。",
+    "A は B の左側から出発します。A の符号付き速度が B 以下なら、二つの台車は接触しません。接触すると、弾性衝突では相対速度が反転し、完全非弾性衝突ではくっついて重心速度で動きます。",
+    "全運動量は符号付きの m·v の和で、全運動エネルギーは ½m·v² の和です。くっつく場合の運動エネルギーの減少分は内部エネルギーに変換されます。",
+    "開始位置で矢印をドラッグするか、フォーカスして矢印キーで動かします。再生スライダー、グラフのドラッグ、または接触前後のボタンで衝突の様子を調べます。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;

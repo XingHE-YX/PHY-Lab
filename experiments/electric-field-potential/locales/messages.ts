@@ -191,4 +191,100 @@ const zh: typeof en = {
 };
 
 export type Messages = typeof en;
-export const messages = (locale: Locale) => (locale === "en" ? en : zh);
+const ja: typeof en = {
+  title: "電場と電位",
+  subtitle: "電位がゼロでも電場はゼロとは限らない",
+  modelNote: "真空中の三次元点電荷 · 無限遠で V = 0",
+  settings: "点電荷の設定",
+  configKinds: {
+    dipole: "双極子",
+    like: "同符号の電荷",
+    single: "単一電荷",
+    zero: "電場なし",
+    asymmetric: "非対称",
+  } satisfies Record<ConfigurationKind, string>,
+  first: "電荷 A",
+  second: "電荷 B",
+  separation: "電荷間隔 dₐᵦ",
+  netCharge: "全電荷 qₐ+qᵦ",
+  distA: "プローブまで rₐ",
+  distB: "プローブまで rᵦ",
+  midpoint: "中点に移動",
+  bisectorPoint: "垂直二等分線上に移動",
+  outerPoint: "軸上の外側に移動",
+  reset: "実験をリセット",
+  help: "モデルと操作",
+  note: "図中の A、B、P をドラッグするか、空いている位置をクリックして P を置きます。",
+  map: "電場の分布",
+  probe: "プローブ P",
+  vectors: "電場の矢印",
+  equipotential: "等電位線",
+  components: "Eₐ と Eᵦ の成分",
+  positive: "+V",
+  negative: "−V",
+  zeroLine: "0 V",
+  arrowNote: "矢印は一定の長さで向きを表示",
+  drag: "電荷やプローブをドラッグします。フォーカスして矢印キーでも移動できます。",
+  potential: "電位 V",
+  strength: "電場の強さ |E|",
+  fieldX: "電場 Eₓ",
+  fieldY: "電場 Eᵧ",
+  observe: "観測",
+  contributions: "プローブの合成値",
+  profile: "電位の断面",
+  source: "電荷",
+  total: "合計",
+  vectorDiagram: "ベクトルの和",
+  scalarDiagram: "電位 V の加算",
+  probeHint: "V はスカラーとして足し、E は成分ごとに足します。",
+  zeroPotential: "V = 0 かつ E ≠ 0",
+  zeroPotentialHint: "電位は打ち消し合いますが、電場は残ります。",
+  zeroField: "E = 0 かつ V ≠ 0",
+  zeroFieldHint: "電場は打ち消し合いますが、電位は残ります。",
+  zeroBoth: "V = 0 かつ E = 0",
+  zeroBothHint: "ここではスカラー和もベクトル和もゼロです。",
+  masked: "プローブが電荷に近すぎます",
+  maskedHint: "ゼロでない点電荷から 0.22 m 未満では、値を表示しません。",
+  generalHint:
+    "P を動かすかプリセットを選び、V = 0 または E = 0 になる点を調べます。",
+  sliceHint:
+    "P を通り A → B に平行な断面です。グラフをドラッグすると P が線上を移動します。",
+  sliceEmpty: "断面は図の端に一点で接しています。",
+  supportLabel: "式と探究",
+  formulaTab: "式",
+  exploreTab: "探究",
+  exploreHint:
+    "電荷の配置を選び、電位のスカラー和と電場のベクトル和を比べます。",
+  loadScenario: "配置を適用",
+  scenarios: {
+    dipole: {
+      title: "等量・異符号（V = 0、E ≠ 0）",
+      detail:
+        "+4 nC と −4 nC の中点では電位が打ち消し合って 0 V になり、電場はともに右向きで合計 +36.68 V/m です。",
+    },
+    like: {
+      title: "等量・同符号（E = 0、V ≠ 0）",
+      detail:
+        "二つの +4 nC の中点では電場が打ち消し合って 0 V/m になり、電位は足し合わさって +51.36 V になります。",
+    },
+    unequal: {
+      title: "異なる大きさ・異符号（+4 nC、−2 nC）",
+      detail:
+        "ゼロ電位の円が移動し、中点の電位が 0 V でなくなる様子を断面で調べます。",
+    },
+    single: {
+      title: "単一の点電荷（+4 nC）",
+      detail:
+        "B を 0 nC にすると、等電位線が同心円になり、電位は 1/r に比例して減少します。",
+    },
+  } satisfies Record<ScenarioPreset["id"], { title: string; detail: string }>,
+  helpBody: [
+    "この平面は三次元の静電場の断面です。各電荷は真空中の理想的な点電荷で、無限遠を電位ゼロとします。電荷は手で配置し、互いに及ぼす力による運動は扱いません。",
+    "等量・異符号の配置を選び、プローブを中点に置きます。垂直二等分線上では電位が打ち消し合いますが、合成電場は正の側から負の側を向きます。等量・同符号の配置も試します。",
+    "A、B、P はドラッグや矢印キー（Shift で大きく移動）で動かせます。P は空いている位置のクリックや電位の断面グラフからも移動できます。電荷は同じ位置には置けません。",
+    "背景の矢印は一定長で電場の向きだけを示します。正の等電位線は実線、負は破線、ゼロは太線です。P での合成は Eₐ + Eᵦ = E のベクトルで示します。",
+  ],
+};
+
+export const messages = (locale: Locale) =>
+  locale === "ja" ? ja : locale === "en" ? en : zh;
