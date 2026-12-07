@@ -211,7 +211,9 @@ test("leaving an active wave stops its clock and removes its toolbar", async ({
   ).toHaveCount(0);
   await page.getByRole("link", { name: /机械波实验台/ }).click();
   await expect(
-    page.getByRole("heading", { name: "机械波实验台", exact: true }),
+    page
+      .locator("phy-experiment-page")
+      .getByRole("heading", { name: "机械波实验台", exact: true }),
   ).toBeVisible();
   expect((await snapshot(page)).time).toBe(saved.time);
   await expect(
