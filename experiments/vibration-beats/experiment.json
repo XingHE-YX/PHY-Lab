@@ -1,0 +1,39 @@
+{
+  "id": "vibration-beats",
+  "version": "0.1.0",
+  "apiVersion": 2,
+  "apiRevision": 0,
+  "stateVersion": 1,
+  "title": {
+    "zh-CN": "振动合成与拍",
+    "en": "Superposition and beats",
+    "ja": "振動の合成とうなり"
+  },
+  "description": {
+    "zh-CN": "叠加两个简谐振动，用旋转矢量和振幅包络观察拍。",
+    "en": "Superpose two harmonic oscillations and follow the beats with rotating vectors and an amplitude envelope.",
+    "ja": "二つの単振動を重ね、周波数差と振幅の違いがうなりの周期や振幅にどう影響するか観察します。"
+  },
+  "author": [
+    {
+      "name": "XingHE-YX"
+    }
+  ],
+  "catagory": {
+    "id": "mechanics",
+    "title": {
+      "zh-CN": "力学",
+      "en": "Mechanics",
+      "ja": "力学"
+    }
+  },
+  "tags": {
+    "zh-CN": ["简谐振动", "振动合成", "拍频", "旋转矢量"],
+    "en": ["Harmonic motion", "Superposition", "Beat frequency", "Phasors"],
+    "ja": ["単振動", "重ね合わせ", "うなりの周波数", "位相ベクトル"]
+  },
+  "thumbnail": {
+    "light": "assets/thumbnail-light.svg",
+    "dark": "assets/thumbnail-dark.svg"
+  }
+}

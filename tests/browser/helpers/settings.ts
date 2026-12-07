@@ -1,4 +1,18 @@
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import type { Locale } from "../../../src/infra/platform/types";
+
+export async function setWorkbenchLocale(page: Page, locale: Locale) {
+  const html = page.locator("html");
+  const language = page.getByRole("button", {
+    name: /^(切换语言|Switch language|言語を切り替え)$/,
+  });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if ((await html.getAttribute("lang")) === locale) return;
+    await language.click();
+  }
+  await expect(html).toHaveAttribute("lang", locale);
+}
+
 export type SettingsPage = "appearance" | "cache" | "about" | "experiment";
 export async function settingsPage(page: Page, target: SettingsPage) {
   const dialog = page.getByRole("dialog", { name: /^(设置|Settings)$/ });

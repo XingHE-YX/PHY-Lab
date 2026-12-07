@@ -1,0 +1,39 @@
+{
+  "id": "gas-processes-heat-engine",
+  "version": "0.1.0",
+  "apiVersion": 2,
+  "apiRevision": 0,
+  "stateVersion": 1,
+  "title": {
+    "zh-CN": "气体过程与热机循环",
+    "en": "Gas processes and heat engines",
+    "ja": "気体の状態変化と熱機関"
+  },
+  "description": {
+    "zh-CN": "用活塞和 P–V、T–S 图观察卡诺、奥托与斯特林循环中的吸放热、做功与热效率。",
+    "en": "Explore Carnot, Otto, and Stirling cycles with a live piston, P–V and T–S diagrams, and energy flow.",
+    "ja": "ピストンの動きと P–V 線図を見比べ、カルノーサイクルでの熱、仕事、熱効率を調べます。"
+  },
+  "author": [
+    {
+      "name": "XingHE-YX"
+    }
+  ],
+  "thumbnail": {
+    "light": "assets/thumbnail-light.svg",
+    "dark": "assets/thumbnail-dark.svg"
+  },
+  "catagory": {
+    "id": "thermodynamics",
+    "title": {
+      "zh-CN": "热学",
+      "en": "Thermodynamics",
+      "ja": "熱力学"
+    }
+  },
+  "tags": {
+    "zh-CN": ["理想气体", "卡诺循环", "热效率"],
+    "en": ["Ideal gas", "Carnot cycle", "Thermal efficiency"],
+    "ja": ["理想気体", "カルノーサイクル", "熱効率"]
+  }
+}

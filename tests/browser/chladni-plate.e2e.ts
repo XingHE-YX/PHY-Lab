@@ -1,4 +1,4 @@
-import { settingsPage } from "./helpers/settings";
+import { settingsPage, setWorkbenchLocale } from "./helpers/settings";
 import { test, expect, type Page } from "@playwright/test";
 import type { ExperimentPage } from "../../src/pages/experiment-page";
 import type { Snapshot } from "../../experiments/chladni-plate/model/snapshot";
@@ -286,11 +286,8 @@ test("Chladni controls fit both desktop sizes, languages and themes", async ({
         await page
           .getByRole("button", { name: /^(切换明暗|Toggle theme)$/ })
           .click();
-      for (const locale of ["zh-CN", "en"]) {
-        if ((await page.locator("html").getAttribute("lang")) !== locale)
-          await page
-            .getByRole("button", { name: /^(切换语言|Switch language)$/ })
-            .click();
+      for (const locale of ["zh-CN", "en"] as const) {
+        await setWorkbenchLocale(page, locale);
         for (let group = 0; group < 2; group++)
           for (let observation = 0; observation < 3; observation++) {
             await page

@@ -1,6 +1,6 @@
 # PHY Lab
 
-纯前端物理实验工作台。通过拖动、参数调整和同步曲线探索物理过程。当前平台版本 **0.1.0**，弹簧振子 **0.2.0**，机械波实验台、克拉尼图形与 LC 电磁振荡均为 **0.1.0**，使用 Apache 2.0 许可证。
+纯前端物理实验工作台。通过拖动、参数调整和同步曲线探索物理过程。当前平台版本 **0.2.0**，目录包含 **17 项实验**，使用 Apache 2.0 许可证。
 
 ![桌面弹簧实验台](docs/assets/desktop-lab.png)
 
@@ -19,7 +19,7 @@ just dev
 
 ## 使用
 
-首页左侧按单个分类筛选，搜索可同时匹配名称、简介、分类和关键词标签；点击卡片进入。顶部九点菜单可以返回首页；右侧切换中英文、明暗主题或打开设置。设置采用竖向标签布局：外观管理语言和主题，缓存设置显示占用并清理或重新准备离线资源，关于显示平台版本、当前实验及作者和更新入口。实验可通过 metadata 声明自己的设置标签。
+首页左侧按单个分类筛选，搜索可同时匹配名称、简介、分类和关键词标签；点击卡片进入。顶部九点菜单可以返回首页；右侧切换中文、英文和日文、明暗主题或打开设置。设置采用竖向标签布局：外观管理语言和主题，缓存设置显示占用并清理或重新准备离线资源，关于显示平台版本、当前实验及作者和更新入口。实验可通过 metadata 声明自己的设置标签。
 
 弹簧实验保持桌面单屏操作，验收内容区为 **1280×720** 和 **1440×900**（100% 缩放）。标题右侧选择“理想振动”“阻尼振动”或“受迫振动”，三栏分别用于：
 
@@ -92,7 +92,7 @@ just preview
 
 从设置的“关于”点击“检查更新”，同时检查平台与实验。平台更新准备完成后点击“保存并更新”，所有标签页保存实验状态后刷新。运行中的实验固定当前构建，实验更新在离开后再次进入时启用。
 
-“清理历史缓存”保留当前平台、目录中的实验和标签页正在使用的资源。语言、主题、实验参数、暂停时间、曲线开关、观察模式和参数分组使用 LocalStorage 保存。弹簧 0.2.0 自动迁移旧理想振动存档，保留旧格式数据以便回滚。机械波与克拉尼使用各自独立的存档，保存测点与图层偏好；克拉尼还保存撒沙种子和静音选择。LC 独立保存参数、开关、时间、倍率、图层、观察与探索偏好。重新进入时暂停。四个实验及全部模式均可在首次完整缓存后离线使用，克拉尼音效也无需联网。
+“清理历史缓存”保留当前平台、目录中的实验和标签页正在使用的资源。语言、主题、实验参数、暂停时间、曲线开关、观察模式和参数分组使用 LocalStorage 保存。弹簧 0.2.0 自动迁移旧理想振动存档，保留旧格式数据以便回滚。机械波与克拉尼使用各自独立的存档，保存测点与图层偏好；克拉尼还保存撒沙种子和静音选择。LC 独立保存参数、开关、时间、倍率、图层、观察与探索偏好；双缝保存光学参数、探针、相位、图层和基准对照。重新进入时暂停。目录中的实验在首次完整缓存后可离线使用，克拉尼音效也无需联网。
 
 运行浏览器验收：
 
@@ -102,7 +102,7 @@ just test-browser
 just verify
 ```
 
-`just format` 格式化源码，`just format-check` 检查格式。
+`just test-browser` 运行平台的浏览器用例和各实验自带的浏览器用例。可以用 `bunx playwright test experiments/young-double-slit/tests` 单独运行指定实验。 `just format` 格式化源码，`just format-check` 检查格式。
 
 ## 独立构建
 
@@ -112,6 +112,7 @@ just build-exp spring-oscillator
 just build-exp mechanical-waves
 just build-exp chladni-plate
 just build-exp lc-oscillator
+just build-exp young-double-slit
 just catalog
 ```
 
@@ -132,8 +133,10 @@ just catalog
 - [机械波模型与操作规则](docs/mechanical-waves-model.md)
 - [克拉尼模型与操作规则](docs/chladni-model.md)
 - [LC 模型与操作规则](docs/lc-model.md)
+- [双缝模型与操作规则](experiments/young-double-slit/docs/model.md)
+- [带电粒子模型与操作规则](experiments/charged-particle-magnetic-field/docs/model.md)
 
-平台采用 Bun、Vite 8、TypeScript 和 Lit Web Components。弹簧、机械波与 LC 使用 TypeScript 解析计算；克拉尼使用预计算薄板模态、TypeScript 稳态响应与砂粒计算，以及原生 WebGL2 / Web Audio。复杂计算可在实验自己的 `wasm/` 目录使用 Rust WASM。
+平台采用 Bun、Vite 8、TypeScript 和 Lit Web Components。弹簧、机械波、LC 与双缝使用 TypeScript 解析计算；克拉尼使用预计算薄板模态、TypeScript 稳态响应与砂粒计算，以及原生 WebGL2 / Web Audio。复杂计算可在实验自己的 `wasm/` 目录使用 Rust WASM。
 
 ## 许可证
 

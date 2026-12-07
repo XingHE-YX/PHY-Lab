@@ -1,0 +1,39 @@
+{
+  "id": "photoelectric-effect",
+  "version": "0.1.0",
+  "apiVersion": 2,
+  "apiRevision": 0,
+  "stateVersion": 1,
+  "title": {
+    "zh-CN": "光电效应",
+    "en": "Photoelectric effect",
+    "ja": "光電効果"
+  },
+  "description": {
+    "zh-CN": "切换阴极金属，调节光频率、光强与反向电压，观察光子跃迁、光电流和遏止电压。",
+    "en": "Switch cathode metals and adjust frequency, irradiance, and retarding voltage to explore photon emission, photocurrent, and stopping voltage.",
+    "ja": "入射光の周波数と強度、逆電圧を調整し、光電流、限界周波数、阻止電圧を観察します。"
+  },
+  "author": [
+    {
+      "name": "XingHE-YX"
+    }
+  ],
+  "thumbnail": {
+    "light": "assets/thumbnail-light.svg",
+    "dark": "assets/thumbnail-dark.svg"
+  },
+  "catagory": {
+    "id": "modern-physics",
+    "title": {
+      "zh-CN": "近代物理",
+      "en": "Modern physics",
+      "ja": "現代物理学"
+    }
+  },
+  "tags": {
+    "zh-CN": ["光子", "光电流", "遏止电压"],
+    "en": ["Photons", "Photocurrent", "Stopping voltage"],
+    "ja": ["光子", "光電流", "阻止電圧"]
+  }
+}

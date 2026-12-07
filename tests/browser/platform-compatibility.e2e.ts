@@ -8,6 +8,8 @@ async function install(page: Page, apiVersion: number, apiRevision?: number) {
     const manifest = await response.json();
     const oldEntry = manifest.entry;
     manifest.apiVersion = apiVersion;
+    if (apiVersion === 1 && typeof manifest.thumbnail === "object")
+      manifest.thumbnail = manifest.thumbnail.light;
     if (apiRevision === undefined) delete manifest.apiRevision;
     else manifest.apiRevision = apiRevision;
     manifest.author = {

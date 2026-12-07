@@ -6,7 +6,7 @@ import {
   buildTransient,
   sampleTransient,
 } from "../../experiments/lc-oscillator/model/transient";
-import { settingsPage } from "./helpers/settings";
+import { settingsPage, setWorkbenchLocale } from "./helpers/settings";
 async function saved(page: Page) {
   return page
     .locator("phy-experiment-page")
@@ -207,11 +207,8 @@ test("transient controls and both parameter groups fit desktop viewports in both
         await page
           .getByRole("button", { name: /^(切换明暗|Toggle theme)$/ })
           .click();
-      for (const locale of ["zh-CN", "en"]) {
-        if ((await page.locator("html").getAttribute("lang")) !== locale)
-          await page
-            .getByRole("button", { name: /^(切换语言|Switch language)$/ })
-            .click();
+      for (const locale of ["zh-CN", "en"] as const) {
+        await setWorkbenchLocale(page, locale);
         for (const group of [0, 1]) {
           await page
             .locator(".parameter-tabs")
